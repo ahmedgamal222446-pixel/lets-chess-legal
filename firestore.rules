@@ -1,0 +1,171 @@
+rules_version = '2';
+// Let's Chess — Cloud Firestore security rules (online play, friends, chat, reports, live spectators, Call a Friend).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function isBlockedBy(owner, other) { return exists(/databases/$(database)/documents/users/$(owner)/blocked/$(other)); }
+    function validText(t) { return t is string && t.size() > 0 && t.size() <= 500; }
+    function validName(n) { return n is string && n.size() <= 40; }
+
+    // Player profiles: any signed-in player can read (friend-code lookup, opponent names); only the owner writes.
+    match /users/{userId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && uid() == userId
+        && validName(request.resource.data.displayName)
+        && request.resource.data.friendCode is string && request.resource.data.friendCode.size() <= 16;
+      allow delete: if signedIn() && uid() == userId;
+
+      // Private block list.
+      match /blocked/{targetUid} {
+        allow read, write: if signedIn() && uid() == userId;
+      }
+    }
+
+    // Friend requests: only the two players involved can see or change them.
+    match /friendRequests/{reqId} {
+      allow read: if signedIn() && (resource.data.fromUid == uid() || resource.data.toUid == uid());
+      allow create: if signedIn() && request.resource.data.fromUid == uid()
+        && request.resource.data.toUid is string && request.resource.data.toUid != uid()
+        && reqId == uid() + '_' + request.resource.data.toUid
+        && request.resource.data.status == 'pending'
+        && validName(request.resource.data.fromName) && validName(request.resource.data.toName)
+        && !isBlockedBy(request.resource.data.toUid, uid());
+      // Only the receiver accepts; nobody can rewrite who the request is between.
+      allow update: if signedIn() && resource.data.toUid == uid()
+        && request.resource.data.fromUid == resource.data.fromUid && request.resource.data.toUid == resource.data.toUid
+        && request.resource.data.status == 'accepted' && validName(request.resource.data.toName);
+      allow delete: if signedIn() && (resource.data.fromUid == uid() || resource.data.toUid == uid());
+    }
+
+    // Online matches: readable by any signed-in player so room codes can be joined or spectated (Live Spectator Mode).
+    match /matches/{matchId} {
+      function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+      function isPlayer() { return uid() == resource.data.whiteUid || uid() == resource.data.blackUid; }
+      function noAssistBefore() { return !('activeAssist' in resource.data) || resource.data.activeAssist == null; }
+      function noAssistAfter() { return !('activeAssist' in request.resource.data) || request.resource.data.activeAssist == null; }
+      // A Call-a-Friend pause is running while activeAssist exists and its 100 s have not elapsed.
+      function pauseRunning() {
+        return 'activeAssist' in resource.data && resource.data.activeAssist != null
+          && request.time.toMillis() < resource.data.activeAssist.expiresAt;
+      }
+      function keptUsed(flag) {
+        return !(flag in resource.data) || resource.data[flag] != true
+          || (flag in request.resource.data && request.resource.data[flag] == true);
+      }
+      function sameUsed(flag) {
+        return (flag in request.resource.data ? request.resource.data[flag] : false) == (flag in resource.data ? resource.data[flag] : false);
+      }
+      function baseUpdate() {
+        return signedIn() && request.resource.data.whiteUid == resource.data.whiteUid
+          && request.resource.data.code == resource.data.code
+          && request.resource.data.moves is list && request.resource.data.moves.size() <= 1000;
+      }
+
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.whiteUid == uid()
+        && request.resource.data.code is string && request.resource.data.code.size() == 6
+        && request.resource.data.moves is list && request.resource.data.moves.size() == 0
+        && (request.resource.data.blackUid == null || request.resource.data.status == 'active');
+
+      // a participant updates the game (players can never be swapped out); no move is added while a Call-a-Friend pause runs
+      allow update: if baseUpdate() && isPlayer() && request.resource.data.blackUid == resource.data.blackUid
+        && keptUsed('whiteAssistUsed') && keptUsed('blackAssistUsed')
+        && noAssistAfter() == noAssistBefore()
+        && (!pauseRunning() || request.resource.data.moves.size() == resource.data.moves.size() || request.resource.data.status == 'finished');
+
+      // a participant starts their one Call-a-Friend assist on their own turn (max 100 s pause)
+      allow update: if baseUpdate() && isPlayer() && request.resource.data.blackUid == resource.data.blackUid
+        && request.resource.data.activeAssist is map
+        && (noAssistBefore() || !pauseRunning())
+        && changed().hasOnly(['activeAssist', 'whiteAssistUsed', 'blackAssistUsed', 'updatedAt'])
+        && request.resource.data.activeAssist.requestedByUid == uid()
+        && request.resource.data.status == 'active'
+        && request.resource.data.activeAssist.expiresAt <= request.resource.data.activeAssist.startedAt + 100000
+        && request.resource.data.activeAssist.expiresAt <= request.time.toMillis() + 160000
+        && (
+          (request.resource.data.activeAssist.side == 'w' && resource.data.whiteUid == uid() && resource.data.turn == 'w'
+            && request.resource.data.whiteAssistUsed == true && keptUsed('whiteAssistUsed')
+            && (!('whiteAssistUsed' in resource.data) || resource.data.whiteAssistUsed != true)
+            && sameUsed('blackAssistUsed'))
+          ||
+          (request.resource.data.activeAssist.side == 'b' && resource.data.blackUid == uid() && resource.data.turn == 'b'
+            && request.resource.data.blackAssistUsed == true
+            && (!('blackAssistUsed' in resource.data) || resource.data.blackAssistUsed != true)
+            && sameUsed('whiteAssistUsed'))
+        )
+        && (request.resource.data.activeAssist.friendUid == null
+            || (request.resource.data.activeAssist.friendUid != resource.data.whiteUid && request.resource.data.activeAssist.friendUid != resource.data.blackUid));
+
+      // the requester cancels the assist, or a participant clears an expired assist or ends the match: moves untouched, assist stays used
+      allow update: if baseUpdate() && isPlayer() && request.resource.data.blackUid == resource.data.blackUid
+        && !noAssistBefore() && noAssistAfter()
+        && request.resource.data.moves == resource.data.moves
+        && sameUsed('whiteAssistUsed') && sameUsed('blackAssistUsed')
+        && (resource.data.activeAssist.requestedByUid == uid() || !pauseRunning() || request.resource.data.status == 'finished')
+        && changed().hasOnly(['activeAssist', 'lastAssistInfo', 'status', 'winner', 'result', 'rematchBy', 'rematchId', 'updatedAt']);
+
+      // a second player joins an open room
+      allow update: if baseUpdate() && resource.data.blackUid == null && resource.data.status == 'waiting'
+        && request.resource.data.blackUid == uid() && uid() != resource.data.whiteUid
+        && request.resource.data.status == 'active' && request.resource.data.moves.size() == 0
+        && !isBlockedBy(resource.data.whiteUid, uid());
+
+      // an invited friend declines the invitation
+      allow update: if baseUpdate() && resource.data.invitedUid == uid()
+        && changed().hasOnly(['invitedUid']) && request.resource.data.invitedUid == null;
+
+      // the designated assist friend (or any signed-in 3rd player for an open assist link) plays exactly one move and clears activeAssist
+      allow update: if baseUpdate() && !isPlayer()
+        && pauseRunning() && resource.data.status == 'active'
+        && (resource.data.activeAssist.friendUid == null || resource.data.activeAssist.friendUid == uid())
+        && resource.data.turn == resource.data.activeAssist.side
+        && request.resource.data.blackUid == resource.data.blackUid
+        && request.resource.data.moves.size() == resource.data.moves.size() + 1
+        && noAssistAfter()
+        && sameUsed('whiteAssistUsed') && sameUsed('blackAssistUsed')
+        && request.resource.data.status in ['active', 'finished']
+        && changed().hasOnly(['moves', 'fen', 'turn', 'status', 'winner', 'result', 'activeAssist', 'lastAssistInfo', 'updatedAt']);
+
+      allow delete: if false;
+
+      // In-match chat: only the two players can read or write (spectators cannot read or post).
+      match /messages/{msgId} {
+        function game() { return get(/databases/$(database)/documents/matches/$(matchId)).data; }
+        allow read: if signedIn() && (game().whiteUid == uid() || game().blackUid == uid());
+        allow create: if signedIn() && (game().whiteUid == uid() || game().blackUid == uid())
+          && request.resource.data.uid == uid() && validText(request.resource.data.text)
+          && validName(request.resource.data.name) && request.resource.data.createdAt is number;
+        allow update, delete: if false;
+      }
+    }
+
+    // Direct messages between two players. chatId = the two uids sorted and joined with "_".
+    match /chats/{chatId} {
+      function members() { return chatId.split('_'); }
+      function notBlocked() { return !isBlockedBy(members()[0], uid()) && !isBlockedBy(members()[1], uid()); }
+      allow read: if signedIn() && uid() in resource.data.uids;
+      allow create, update: if signedIn() && uid() in members() && members().size() == 2
+        && request.resource.data.uids == members() && request.resource.data.lastFrom == uid() && notBlocked()
+        && request.resource.data.lastText is string && request.resource.data.lastText.size() <= 500;
+      allow delete: if false;
+
+      match /messages/{msgId} {
+        allow read: if signedIn() && uid() in members();
+        allow create: if signedIn() && uid() in members() && members().size() == 2 && notBlocked()
+          && request.resource.data.uid == uid() && validText(request.resource.data.text)
+          && validName(request.resource.data.name) && request.resource.data.createdAt is number;
+        allow update, delete: if false;
+      }
+    }
+
+    // Abuse reports: write-only for players, never readable by clients (reviewed in the Firebase console).
+    match /reports/{reportId} {
+      allow create: if signedIn() && request.resource.data.reporterUid == uid()
+        && request.resource.data.reason in ['abuse', 'spam', 'inappropriate', 'cheat']
+        && request.resource.data.reportedUid is string
+        && (request.resource.data.note == null || (request.resource.data.note is string && request.resource.data.note.size() <= 500));
+      allow read, update, delete: if false;
+    }
+  }
+}

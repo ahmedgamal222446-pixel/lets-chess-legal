@@ -1,5 +1,5 @@
 rules_version = '2';
-// Let's Chess — Cloud Firestore security rules (online play, friends, chat, reports, live spectators, Call a Friend).
+// Let's Chess — Cloud Firestore security rules (online play, friends, chat, reports, live spectators, Call a Friend, support tickets).
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -165,6 +165,16 @@ service cloud.firestore {
         && request.resource.data.reason in ['abuse', 'spam', 'inappropriate', 'cheat']
         && request.resource.data.reportedUid is string
         && (request.resource.data.note == null || (request.resource.data.note is string && request.resource.data.note.size() <= 500));
+      allow read, update, delete: if false;
+    }
+
+    // Support tickets from the in-app Support Assistant (Nancy): write-only for players, never readable by clients
+    // (reviewed by the developer in the Firebase console).
+    match /supportTickets/{ticketId} {
+      allow create: if signedIn() && request.resource.data.uid == uid()
+        && request.resource.data.category in ['support', 'delete_account', 'bug', 'billing']
+        && validText(request.resource.data.message) && validName(request.resource.data.displayName)
+        && request.resource.data.createdAt is number;
       allow read, update, delete: if false;
     }
   }

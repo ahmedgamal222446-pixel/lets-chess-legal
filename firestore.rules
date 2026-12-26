@@ -1,5 +1,5 @@
 rules_version = '2';
-// Let's Chess — Cloud Firestore security rules (online play, friends, chat, reports, live spectators, Call a Friend, support tickets, Live Arena gifts, creator payout requests, owner accountant bot).
+// Let's Chess — Cloud Firestore security rules (online play, friends, chat, reports, live spectators, Call a Friend, support tickets, Live Arena gifts, creator payout requests, owner accountant bot, owner control panel, auto-moderation bot).
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -132,6 +132,8 @@ service cloud.firestore {
         && changed().hasOnly(['moves', 'fen', 'turn', 'status', 'winner', 'result', 'activeAssist', 'lastAssistInfo', 'updatedAt']);
 
       allow delete: if false;
+      // Owner control panel: the owner can immediately end or remove any live broadcast / room.
+      allow update, delete: if isOwner();
 
       // In-match chat: only the two players can read or write (spectators cannot read or post).
       match /messages/{msgId} {
@@ -209,7 +211,8 @@ service cloud.firestore {
         && request.resource.data.reason in ['abuse', 'spam', 'inappropriate', 'cheat']
         && request.resource.data.reportedUid is string
         && (request.resource.data.note == null || (request.resource.data.note is string && request.resource.data.note.size() <= 500));
-      allow read, update, delete: if false;
+      allow read, update: if isOwner();
+      allow delete: if false;
     }
 
     // Support tickets from the in-app Support Assistant (Nancy): write-only for players, never readable by clients
@@ -219,7 +222,26 @@ service cloud.firestore {
         && request.resource.data.category in ['support', 'delete_account', 'bug', 'billing']
         && validText(request.resource.data.message) && validName(request.resource.data.displayName)
         && request.resource.data.createdAt is number;
-      allow read, update, delete: if false;
+      allow read, update: if isOwner();
+      allow delete: if false;
+    }
+
+    // Remote app configuration controlled by the owner (maintenance, announcements, live / gifts / chat / ads switches, auto-moderation).
+    match /appConfig/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // Accounts suspended by the administration. A user may read only their own suspension record.
+    // Auto-moderation bot: a signed-in user may record their own automatic suspension (source 'auto_mod'); only the owner can lift it.
+    match /bannedUsers/{userId} {
+      allow get: if signedIn() && (uid() == userId || isOwner());
+      allow list: if isOwner();
+      allow create: if isOwner() || (signedIn() && uid() == userId
+        && request.resource.data.keys().hasOnly(['uid', 'reason', 'name', 'bannedAt', 'source'])
+        && request.resource.data.uid == uid() && request.resource.data.source == 'auto_mod'
+        && request.resource.data.reason in ['auto_mod_political', 'auto_mod_sexual_ban']);
+      allow update, delete: if isOwner();
     }
 
     // Creator payout requests (Live Broadcast Creator Rewards): a signed-in creator aged 18+ requests withdrawal of

@@ -1,5 +1,5 @@
 rules_version = '2';
-// Let's Chess — Cloud Firestore security rules (online play, friends, chat, reports, live spectators, Call a Friend, support tickets, Live Arena gifts).
+// Let's Chess — Cloud Firestore security rules (online play, friends, chat, reports, live spectators, Call a Friend, support tickets, Live Arena gifts, creator payout requests).
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -144,7 +144,10 @@ service cloud.firestore {
       match /gifts/{giftId} {
         allow read: if signedIn();
         allow create: if signedIn()
-          && request.resource.data.keys().hasOnly(['senderUid', 'senderName', 'giftId', 'coins', 'recipientSide', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['senderUid', 'senderName', 'giftId', 'coins', 'recipientSide', 'createdAt', 'paidCoinsSpent'])
+          // Optional: how many of the gift coins were paid coins bought through Google Play (creator earnings).
+          && (!('paidCoinsSpent' in request.resource.data) || (request.resource.data.paidCoinsSpent is int
+              && request.resource.data.paidCoinsSpent >= 0 && request.resource.data.paidCoinsSpent <= request.resource.data.coins))
           && request.resource.data.senderUid == uid()
           && validName(request.resource.data.senderName)
           && request.resource.data.giftId in ['rose', 'lightning', 'knight', 'crown', 'trophy', 'queen']
@@ -213,6 +216,38 @@ service cloud.firestore {
         && validText(request.resource.data.message) && validName(request.resource.data.displayName)
         && request.resource.data.createdAt is number;
       allow read, update, delete: if false;
+    }
+
+    // Creator payout requests (Live Broadcast Creator Rewards): a signed-in creator aged 18+ requests withdrawal of
+    // creator earnings (minimum $20.00) via PayPal or bank transfer. No crypto payouts. Reviewed manually by the developer
+    // in the Firebase console; clients can never change or delete a request.
+    match /payoutRequests/{requestId} {
+      function str(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+      function validDetails(method, d) {
+        return d is map && (
+          (method == 'paypal' && d.keys().hasOnly(['holderName', 'paypalEmail'])
+            && str(d.holderName, 2, 80) && str(d.paypalEmail, 6, 120) && d.paypalEmail.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$'))
+          ||
+          (method == 'bank' && d.keys().hasOnly(['holderName', 'bankName', 'iban', 'country', 'swift'])
+            && str(d.holderName, 2, 80) && str(d.bankName, 2, 80) && str(d.iban, 5, 40) && str(d.country, 2, 60)
+            && (!('swift' in d) || (d.swift is string && d.swift.size() <= 11)))
+        );
+      }
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'displayName', 'friendCode', 'method', 'amountUsd', 'diamondsRequested', 'payoutDetails', 'ageConfirmed', 'status', 'refCode', 'createdAt'])
+        && request.resource.data.uid == uid()
+        && request.resource.data.status == 'pending'
+        && request.resource.data.ageConfirmed == true
+        && request.resource.data.method in ['paypal', 'bank']
+        && request.resource.data.amountUsd is number && request.resource.data.amountUsd >= 20 && request.resource.data.amountUsd <= 10000
+        && request.resource.data.diamondsRequested is int && request.resource.data.diamondsRequested > 0
+        && validName(request.resource.data.displayName)
+        && request.resource.data.friendCode is string && request.resource.data.friendCode.size() <= 16
+        && request.resource.data.refCode is string && request.resource.data.refCode.matches('^PO-[A-Z0-9]{4}$')
+        && validDetails(request.resource.data.method, request.resource.data.payoutDetails)
+        && request.resource.data.createdAt == request.time;
+      allow get, list: if signedIn() && resource.data.uid == uid();
+      allow update, delete: if false;
     }
   }
 }

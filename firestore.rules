@@ -1,5 +1,5 @@
 rules_version = '2';
-// Let's Chess — Cloud Firestore security rules (online play, friends, chat, reports, live spectators, Call a Friend, support tickets).
+// Let's Chess — Cloud Firestore security rules (online play, friends, chat, reports, live spectators, Call a Friend, support tickets, Live Arena gifts).
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -137,6 +137,43 @@ service cloud.firestore {
           && request.resource.data.uid == uid() && validText(request.resource.data.text)
           && validName(request.resource.data.name) && request.resource.data.createdAt is number;
         allow update, delete: if false;
+      }
+
+      // Live Arena audience gifts: spectators and players send virtual gifts to White ('w') or Black ('b').
+      // Gifts are for cheering only (no wagering). Immutable once written.
+      match /gifts/{giftId} {
+        allow read: if signedIn();
+        allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(['senderUid', 'senderName', 'giftId', 'coins', 'recipientSide', 'createdAt'])
+          && request.resource.data.senderUid == uid()
+          && validName(request.resource.data.senderName)
+          && request.resource.data.giftId in ['rose', 'lightning', 'knight', 'crown', 'trophy', 'queen']
+          && request.resource.data.coins is int && request.resource.data.coins > 0 && request.resource.data.coins <= 500
+          && request.resource.data.coins == (
+               request.resource.data.giftId == 'rose' ? 5 :
+               request.resource.data.giftId == 'lightning' ? 15 :
+               request.resource.data.giftId == 'knight' ? 30 :
+               request.resource.data.giftId == 'crown' ? 60 :
+               request.resource.data.giftId == 'trophy' ? 120 : 250)
+          && request.resource.data.recipientSide in ['w', 'b']
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+
+      // Live Arena spectator chat (separate from the players-only in-match chat).
+      match /liveChat/{msgId} {
+        allow read: if signedIn();
+        allow create: if signedIn() && request.resource.data.uid == uid()
+          && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 300
+          && validName(request.resource.data.name) && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+
+      // Live viewer presence: each viewer writes only their own heartbeat document.
+      match /viewers/{viewerUid} {
+        allow read: if signedIn();
+        allow create, update: if signedIn() && viewerUid == uid() && request.resource.data.uid == uid();
+        allow delete: if signedIn() && viewerUid == uid();
       }
     }
 

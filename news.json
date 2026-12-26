@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T02:45:00+03:00",
+  "updatedAt": "2026-12-26T08:40:00+03:00",
   "items": [
     {
       "id": "world-rapid-blitz-2026-istanbul-start",
@@ -28,6 +28,30 @@
       "sourceUrl": "https://sportstar.thehindu.com/chess/fide-rapid-blitz-2026-schedule-indians-in-action-live-streaming-when-where-all-the-information/article71856323.ece"
     },
     {
+      "id": "north-american-junior-2026-adewumi-li",
+      "date": "2026-12-25",
+      "category": "classical",
+      "tournament": {
+        "ar": "بطولة أمريكا الشمالية للناشئين 2026",
+        "en": "North American Junior Championships 2026"
+      },
+      "title": {
+        "ar": "تاني أديومي وصوفي لي يتوّجان ببطولة أمريكا الشمالية للناشئين",
+        "en": "Tani Adewumi and Sophie Li win North American Junior titles"
+      },
+      "summary": {
+        "ar": "تُوّج تاني أديومي بلقب الفئة المفتوحة في بطولة أمريكا الشمالية للناشئين بمدينة شارلوت بعد أن حصد 7.5 نقاط من 9 جولات، ليحقق معياره الثالث والأخير للقب الأستاذ الدولي الكبير ويتجاوز حاجز 2500 نقطة في التصنيف. كما أحرزت صوفي لي لقب فئة الفتيات بعد سبعة انتصارات متتالية، لتحصل على لقب أستاذة دولية ومعيار أستاذة دولية كبيرة.",
+        "en": "Tani Adewumi won the Open section of the 2026 North American Junior Championships in Charlotte with 7.5/9, securing his third and final grandmaster norm and crossing the 2500 rating mark to become a GM-elect. Sophie Li claimed the Girls title after seven consecutive victories, earning the WIM title and a WGM norm."
+      },
+      "players": [
+        "Tani Adewumi",
+        "Sophie Li"
+      ],
+      "result": "Adewumi 7.5/9 (GM-elect) · Sophie Li wins Girls",
+      "sourceName": "ChessBase",
+      "sourceUrl": "https://en.chessbase.com/post/north-american-junior-ch-2026-report"
+    },
+    {
       "id": "3-0-thursday-2026-12-24-sarana-caruana-zhigalko",
       "date": "2026-12-24",
       "category": "rapid_blitz",
@@ -51,6 +75,32 @@
       "result": "Winners: Sarana, Caruana, Zhigalko",
       "sourceName": "Chess.com",
       "sourceUrl": "https://www.chess.com/news/view/sarana-caruana-zhigalko-3-0-thursday-12-24-2026"
+    },
+    {
+      "id": "fide-circuit-2026-27-sindarov-leads",
+      "date": "2026-12-24",
+      "category": "classical",
+      "tournament": {
+        "ar": "سلسلة بطولات الاتحاد الدولي للشطرنج 2026–2027",
+        "en": "FIDE Circuit 2026–27"
+      },
+      "title": {
+        "ar": "سينداروف يتصدر سلسلة الاتحاد الدولي بفارق ضئيل قبل إسطنبول",
+        "en": "Sindarov leads FIDE Circuit narrowly ahead of Istanbul"
+      },
+      "summary": {
+        "ar": "يواصل بطل العالم جافوخير سينداروف تصدر ترتيب سلسلة الاتحاد الدولي للشطرنج 2026–2027، متقدماً بفارق 0.78 نقطة فقط على ويسلي سو صاحب المركز الثاني، فيما يحتل فابيانو كاروانا المركز الثالث. وفي سلسلة السيدات، وسّعت بيبيسارا أساوباييفا صدارتها أمام تشو جينر مع غياب سينداروف وسو عن بطولة العالم للسريع والخاطف في إسطنبول.",
+        "en": "World Champion Javokhir Sindarov remains atop the FIDE Circuit 2026–27 standings, just 0.78 points ahead of Wesley So in second place and Fabiano Caruana in third. In the Women's Circuit, Bibisara Assaubayeva extended her lead over Zhu Jiner, with both Sindarov and So skipping the World Rapid and Blitz Championships in Istanbul."
+      },
+      "players": [
+        "Javokhir Sindarov",
+        "Wesley So",
+        "Fabiano Caruana",
+        "Bibisara Assaubayeva"
+      ],
+      "result": "Sindarov leads by 0.78 pts over So · Assaubayeva leads Women's",
+      "sourceName": "ChessBase",
+      "sourceUrl": "https://en.chessbase.com/post/fide-circuit-update-december-2026"
     },
     {
       "id": "titled-tuesday-2026-12-22-vachier-lagrave",

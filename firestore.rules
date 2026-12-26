@@ -1,5 +1,5 @@
 rules_version = '2';
-// Let's Chess — Cloud Firestore security rules (online play, friends, chat, reports, live spectators, Call a Friend, support tickets, Live Arena gifts, creator payout requests).
+// Let's Chess — Cloud Firestore security rules (online play, friends, chat, reports, live spectators, Call a Friend, support tickets, Live Arena gifts, creator payout requests, owner accountant bot).
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -7,6 +7,10 @@ service cloud.firestore {
     function isBlockedBy(owner, other) { return exists(/databases/$(database)/documents/users/$(owner)/blocked/$(other)); }
     function validText(t) { return t is string && t.size() > 0 && t.size() <= 500; }
     function validName(n) { return n is string && n.size() <= 40; }
+    // App owner (verified by Firebase Authentication). Only this account may review creator payout requests.
+    function isOwner() {
+      return request.auth != null && request.auth.uid == 'nkb7HFyRMdaCxSk3tZOW7dbPp4j1';
+    }
 
     // Player profiles: any signed-in player can read (friend-code lookup, opponent names); only the owner writes.
     match /users/{userId} {
@@ -247,6 +251,9 @@ service cloud.firestore {
         && validDetails(request.resource.data.method, request.resource.data.payoutDetails)
         && request.resource.data.createdAt == request.time;
       allow get, list: if signedIn() && resource.data.uid == uid();
+      // Owner accountant bot: only the owner can read/list every player's payout requests and change their review status.
+      allow read: if isOwner();
+      allow update: if isOwner() && request.resource.data.status in ['pending', 'approved', 'paid', 'rejected'];
       allow update, delete: if false;
     }
   }

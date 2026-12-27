@@ -18,11 +18,13 @@ service cloud.firestore {
       allow create, update: if signedIn() && uid() == userId
         && validName(request.resource.data.displayName)
         && request.resource.data.friendCode is string && request.resource.data.friendCode.size() <= 16;
-      allow delete: if signedIn() && uid() == userId;
+      // Account deletion: the player (in the app or on the deletion web page) or the owner processing a deletion request.
+      allow delete: if signedIn() && (uid() == userId || isOwner());
 
       // Private block list.
       match /blocked/{targetUid} {
         allow read, write: if signedIn() && uid() == userId;
+        allow read, delete: if isOwner();
       }
     }
 
@@ -40,6 +42,8 @@ service cloud.firestore {
         && request.resource.data.fromUid == resource.data.fromUid && request.resource.data.toUid == resource.data.toUid
         && request.resource.data.status == 'accepted' && validName(request.resource.data.toName);
       allow delete: if signedIn() && (resource.data.fromUid == uid() || resource.data.toUid == uid());
+      // Owner processing an account deletion request.
+      allow read, delete: if isOwner();
     }
 
     // Online matches: readable by any signed-in player so room codes can be joined or spectated (Live Spectator Mode).
@@ -138,11 +142,13 @@ service cloud.firestore {
       // In-match chat: only the two players can read or write (spectators cannot read or post).
       match /messages/{msgId} {
         function game() { return get(/databases/$(database)/documents/matches/$(matchId)).data; }
-        allow read: if signedIn() && (game().whiteUid == uid() || game().blackUid == uid());
+        allow read: if signedIn() && (isOwner() || game().whiteUid == uid() || game().blackUid == uid());
         allow create: if signedIn() && (game().whiteUid == uid() || game().blackUid == uid())
           && request.resource.data.uid == uid() && validText(request.resource.data.text)
           && validName(request.resource.data.name) && request.resource.data.createdAt is number;
-        allow update, delete: if false;
+        allow update: if false;
+        // Account deletion: a player may delete their own messages; the owner may delete any (deletion requests, moderation).
+        allow delete: if signedIn() && (resource.data.uid == uid() || isOwner());
       }
 
       // Live Arena audience gifts: spectators and players send virtual gifts to White ('w') or Black ('b').
@@ -175,14 +181,15 @@ service cloud.firestore {
         allow create: if signedIn() && request.resource.data.uid == uid()
           && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 300
           && validName(request.resource.data.name) && request.resource.data.createdAt == request.time;
-        allow update, delete: if false;
+        allow update: if false;
+        allow delete: if signedIn() && (resource.data.uid == uid() || isOwner());
       }
 
       // Live viewer presence: each viewer writes only their own heartbeat document.
       match /viewers/{viewerUid} {
         allow read: if signedIn();
         allow create, update: if signedIn() && viewerUid == uid() && request.resource.data.uid == uid();
-        allow delete: if signedIn() && viewerUid == uid();
+        allow delete: if signedIn() && (viewerUid == uid() || isOwner());
       }
     }
 
@@ -195,13 +202,17 @@ service cloud.firestore {
         && request.resource.data.uids == members() && request.resource.data.lastFrom == uid() && notBlocked()
         && request.resource.data.lastText is string && request.resource.data.lastText.size() <= 500;
       allow delete: if false;
+      // Owner processing an account deletion request (finds and removes the player's conversations).
+      allow read, delete: if isOwner();
 
       match /messages/{msgId} {
-        allow read: if signedIn() && uid() in members();
+        allow read: if signedIn() && (uid() in members() || isOwner());
         allow create: if signedIn() && uid() in members() && members().size() == 2 && notBlocked()
           && request.resource.data.uid == uid() && validText(request.resource.data.text)
           && validName(request.resource.data.name) && request.resource.data.createdAt is number;
-        allow update, delete: if false;
+        allow update: if false;
+        // Account deletion: a player may delete their own messages; the owner may delete any (deletion requests, moderation).
+        allow delete: if signedIn() && (resource.data.uid == uid() || isOwner());
       }
     }
 
@@ -242,6 +253,26 @@ service cloud.firestore {
         && request.resource.data.uid == uid() && request.resource.data.source == 'auto_mod'
         && request.resource.data.reason in ['auto_mod_political', 'auto_mod_sexual_ban']);
       allow update, delete: if isOwner();
+    }
+
+    // Server coin ledger (written only by the verification server with the Admin SDK; clients can only read their own).
+    match /wallets/{userId} {
+      allow get: if signedIn() && (uid() == userId || isOwner());
+      allow list: if isOwner();
+      allow write: if false;
+    }
+    match /creatorEarnings/{userId} {
+      allow get: if signedIn() && (uid() == userId || isOwner());
+      allow list: if isOwner();
+      allow write: if false;
+      match /entries/{entryId} {
+        allow read: if signedIn() && (uid() == userId || isOwner());
+        allow write: if false;
+      }
+    }
+    match /purchases/{purchaseId} {
+      allow read: if isOwner();
+      allow write: if false;
     }
 
     // Creator payout requests (Live Broadcast Creator Rewards): a signed-in creator aged 18+ requests withdrawal of

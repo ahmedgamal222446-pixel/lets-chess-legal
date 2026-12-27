@@ -1,6 +1,34 @@
 {
-  "updatedAt": "2026-12-26T08:40:00+03:00",
+  "updatedAt": "2026-12-27T08:45:00+03:00",
   "items": [
+    {
+      "id": "world-rapid-2026-day1-sarana-leads",
+      "date": "2026-12-26",
+      "category": "rapid_blitz",
+      "tournament": {
+        "ar": "بطولة العالم للشطرنج السريع 2026",
+        "en": "FIDE World Rapid Championship 2026"
+      },
+      "title": {
+        "ar": "سارانا يتصدر بطولة العالم للشطرنج السريع بالعلامة الكاملة بعد اليوم الأول",
+        "en": "Sarana leads World Rapid Championship on a perfect 5/5 after day one"
+      },
+      "summary": {
+        "ar": "أنهى الأستاذ الكبير أليكسي سارانا اليوم الأول من بطولة العالم للشطرنج السريع في إسطنبول متصدراً بالعلامة الكاملة 5 من 5، بعد فوزه على فابيانو كاروانا في الجولة الخامسة. ويليه ألديار أنسات وليون ليفايتش بأربع نقاط ونصف، بينما يأتي حامل اللقب ماغنوس كارلسن ضمن مجموعة من ثلاثة عشر لاعباً بأربع نقاط. وفي فئة السيدات تتقاسم الصدارة أربع لاعبات بالعلامة الكاملة 4 من 4، هن نانا دزاغنيدزه وتان تشونغيي وسونغ يوشين ومريم مكرتشيان.",
+        "en": "GM Alexey Sarana finished day one of the World Rapid Championship in Istanbul as the only player on a perfect 5/5, beating Fabiano Caruana in round five. Aldiyar Ansat and Leon Livaic trail by half a point, while defending champion Magnus Carlsen is in a group of 13 players on 4/5. In the women's event, Nana Dzagnidze, Tan Zhongyi, Song Yuxin and Mariam Mkrtchyan share the lead on a perfect 4/4."
+      },
+      "players": [
+        "Alexey Sarana",
+        "Aldiyar Ansat",
+        "Leon Livaic",
+        "Magnus Carlsen",
+        "Nana Dzagnidze",
+        "Tan Zhongyi"
+      ],
+      "result": "Open after R5: Sarana 5/5 · Ansat, Livaic 4.5 · Women after R4: four players on 4/4",
+      "sourceName": "Chess.com",
+      "sourceUrl": "https://www.chess.com/news/view/2026-fide-world-rapid-chess-championship-day-1"
+    },
     {
       "id": "world-rapid-blitz-2026-istanbul-start",
       "date": "2026-12-26",
@@ -225,30 +253,6 @@
       "result": "Sindarov 13.5–8.5 Caruana",
       "sourceName": "ChessBase India",
       "sourceUrl": "https://chessbase.in/news/sindarov-beats-caruana-at-the-speed-chess-championships-2026"
-    },
-    {
-      "id": "world-championship-2026-sindarov-champion",
-      "date": "2026-12-10",
-      "category": "championship",
-      "tournament": {
-        "ar": "بطولة العالم للشطرنج 2026",
-        "en": "FIDE World Chess Championship 2026"
-      },
-      "title": {
-        "ar": "سندروف يُتوَّج بطلاً للعالم بعد التعادل في الجولة الثالثة عشرة",
-        "en": "Sindarov crowned World Champion after draw in game 13"
-      },
-      "summary": {
-        "ar": "أصبح جافوخير سندروف بطل العالم التاسع عشر بلا منازع بعد تعادله في الجولة الثالثة عشرة مع غوكيش دوماراجو في بطولة العالم 2026 في جنيف، ليحسم المباراة قبل جولة من نهايتها. وانتهت المباراة بفوز سندروف بنتيجة 7.5 مقابل 5.5.",
-        "en": "Javokhir Sindarov became the 19th undisputed world champion after drawing game 13 against Gukesh Dommaraju at the 2026 World Championship in Geneva, clinching the match with a game to spare. Sindarov won the match 7.5-5.5."
-      },
-      "players": [
-        "Javokhir Sindarov",
-        "Gukesh Dommaraju"
-      ],
-      "result": "Sindarov 7.5–5.5 Gukesh",
-      "sourceName": "Chess.com",
-      "sourceUrl": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-13"
     }
   ]
 }

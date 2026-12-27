@@ -1,253 +1,197 @@
 {
-  "updatedAt": "2026-12-27T12:30:00+03:00",
+  "updatedAt": "2026-12-27T13:45:00+03:00",
   "items": [
     {
-      "id": "world-rapid-2026-open-day1-sarana",
-      "date": "2026-12-27",
+      "id": "fide-world-rapid-2026-open-day1",
+      "date": "2026-12-26",
       "category": "rapid_blitz",
       "tournament": {
         "ar": "بطولة العالم للشطرنج السريع 2026",
         "en": "FIDE World Rapid Championship 2026"
       },
       "title": {
-        "ar": "سارانا ينفرد بالصدارة بالعلامة الكاملة في اليوم الأول",
-        "en": "Sarana alone in front on 5/5 after the opening day"
+        "ar": "سارانا يتصدّر القسم المفتوح بخمسة انتصارات",
+        "en": "Sarana opens with five straight wins"
       },
       "summary": {
-        "ar": "أنهى الصربي أليكسي سارانا اليوم الأول من بطولة العالم للشطرنج السريع في إسطنبول دون أي تعادل أو خسارة، إذ جمع خمس نقاط من خمس جولات، ومن بين انتصاراته الفوز على أرجون إريغايسي وفابيانو كاروانا. ويلاحقه ليون ليفايتش وألدييار أنسات بفارق نصف نقطة، بينما يأتي حامل اللقب ماغنوس كارلسن ضمن مجموعة من ثلاثة عشر لاعبًا برصيد أربع نقاط.",
-        "en": "Serbia's Alexey Sarana won all five of his games on the first day of the World Rapid Championship in Istanbul, including victories over Arjun Erigaisi and Fabiano Caruana. Leon Livaic and Aldiyar Ansat trail him by half a point, and defending champion Magnus Carlsen is in a pack of thirteen players on four points."
+        "ar": "انطلقت في إسطنبول منافسات بطولة العالم للشطرنج السريع، وبعد الجولات الخمس الأولى من أصل ثلاث عشرة جولة تصدّر الصربي أليكسي سارانا القسم المفتوح برصيد كامل. ويليه الكازاخستاني ألدييار أنسات والكرواتي ليون ليفايتش بأربع نقاط ونصف، ولا يزال المصنّف الأول عالميًا ماغنوس كارلسن قريبًا من المنافسة.",
+        "en": "The World Rapid Championship began in Istanbul. After five of the thirteen rounds, Serbia's Alexey Sarana has a perfect score in the open section. Aldiyar Ansat of Kazakhstan and Leon Livaic of Croatia follow on 4.5 points, and world number one Magnus Carlsen is still well placed."
       },
       "players": [
         "Alexey Sarana",
-        "Leon Livaic",
         "Aldiyar Ansat",
+        "Leon Livaic",
         "Magnus Carlsen"
       ],
-      "result": "After round 5: Sarana 5/5 · Livaic, Ansat 4.5",
-      "sourceName": "ChessBase",
-      "sourceUrl": "https://en.chessbase.com/post/world-rapid-blitz-2026-open-1"
+      "result": "Round 5 of 13: Sarana 5 · Ansat, Livaic 4.5",
+      "sourceName": "FIDE",
+      "sourceUrl": "https://www.fide.com/fide-world-rapid-championship-2026-day-1-sarana-leads-open-4-way-tie-in-women/"
     },
     {
-      "id": "world-rapid-2026-women-day1",
-      "date": "2026-12-27",
+      "id": "fide-world-rapid-2026-women-day1",
+      "date": "2026-12-26",
       "category": "rapid_blitz",
       "tournament": {
         "ar": "بطولة العالم للشطرنج السريع للسيدات 2026",
         "en": "FIDE Women's World Rapid Championship 2026"
       },
       "title": {
-        "ar": "أربع لاعبات يتقاسمن الصدارة في منافسات السيدات",
-        "en": "Four players share the lead in the women's section"
+        "ar": "أربع لاعبات بالعلامة الكاملة بعد اليوم الأول",
+        "en": "Four players perfect after day one"
       },
       "summary": {
-        "ar": "اختُتم اليوم الأول من منافسات السيدات في بطولة العالم للشطرنج السريع بتقاسم أربع لاعبات الصدارة بأربع نقاط من أربع جولات. وتأتي الهنديتان فايشالي راميشبابو وفانتيكا أغراوال خلفهن بنصف نقطة، فيما لفتت لاعبات أوزبكستان الأنظار بنتائج قوية أمام منافسات أعلى تصنيفًا.",
-        "en": "After the first day of the women's World Rapid Championship, four players were tied on a perfect 4/4. India's Vaishali Rameshbabu and Vantika Agrawal are half a point behind, while several Uzbek players stood out with strong results against higher-rated opponents."
+        "ar": "بعد أربع جولات من أصل إحدى عشرة جولة في قسم السيدات، تتقاسم أربع لاعبات الصدارة بأربع نقاط كاملة، ومن بينهن بطلة العالم السابقة تان تشونغيي. أما المفاجأة الأبرز فهي الأوزبكية نيلوفرخون إيموم قوزييفا التي بدأت في المركز السادس والعشرين بعد المئة في التصنيف، وتأتي الآن على بعد نصف نقطة من الصدارة.",
+        "en": "After four of eleven rounds in the women's section, four players share first place with 4/4, among them former world champion Tan Zhongyi. The biggest surprise is Uzbekistan's Nilufarkhon Imomkuzieva: she started as the 126th seed and is only half a point behind."
       },
       "players": [
-        "Vaishali Rameshbabu",
-        "Vantika Agrawal"
+        "Tan Zhongyi",
+        "Nilufarkhon Imomkuzieva"
       ],
-      "result": "After round 4: four players on 4/4",
-      "sourceName": "The Indian Express",
-      "sourceUrl": "https://indianexpress.com/article/sports/chess/world-rapid-championship-vaishali-vantika-charvi-uzbek-players-11022141/"
+      "result": "Round 4 of 11: four players on 4/4",
+      "sourceName": "FIDE",
+      "sourceUrl": "https://www.fide.com/fide-world-rapid-championship-2026-day-1-sarana-leads-open-4-way-tie-in-women/"
     },
     {
-      "id": "world-rapid-blitz-2026-istanbul-start",
-      "date": "2026-12-26",
-      "category": "rapid_blitz",
-      "tournament": {
-        "ar": "بطولة العالم للشطرنج السريع والخاطف 2026",
-        "en": "FIDE World Rapid and Blitz Championships 2026"
-      },
-      "title": {
-        "ar": "إسطنبول تستضيف بطولتي العالم للشطرنج السريع والخاطف",
-        "en": "Istanbul hosts the World Rapid and Blitz Championships"
-      },
-      "summary": {
-        "ar": "بدأت في إسطنبول يوم 26 ديسمبر 2026 منافسات بطولتي العالم للشطرنج السريع والخاطف، وتستمر حتى 30 ديسمبر. تُلعب جولات الشطرنج السريع خلال الأيام الثلاثة الأولى، ثم تُخصَّص الأيام الأخيرة للشطرنج الخاطف، ويشارك ماغنوس كارلسن مدافعًا عن لقبيه.",
-        "en": "The World Rapid and Blitz Championships got under way in Istanbul on 26 December 2026 and continue until 30 December. Rapid rounds fill the first three days and the final two days are reserved for blitz, with Magnus Carlsen returning to defend both titles."
-      },
-      "players": [
-        "Magnus Carlsen",
-        "Arjun Erigaisi",
-        "Aleksandra Goryachkina",
-        "Bibisara Assaubayeva"
-      ],
-      "result": "Rapid 26–28 Dec · Blitz 29–30 Dec",
-      "sourceName": "Sportstar",
-      "sourceUrl": "https://sportstar.thehindu.com/chess/fide-rapid-blitz-2026-schedule-indians-in-action-live-streaming-when-where-all-the-information/article71856323.ece"
-    },
-    {
-      "id": "north-american-junior-2026-adewumi-li",
-      "date": "2026-12-25",
+      "id": "fide-north-american-junior-2026",
+      "date": "2026-12-24",
       "category": "classical",
       "tournament": {
         "ar": "بطولة أمريكا الشمالية للناشئين 2026",
-        "en": "North American Junior Championships 2026"
+        "en": "North American Junior Championship 2026"
       },
       "title": {
-        "ar": "أديومي وصوفي لي بطلان لأمريكا الشمالية للناشئين",
-        "en": "Adewumi and Sophie Li take the North American junior titles"
+        "ar": "أديومي يحصد اللقب ويضمن لقب أستاذ دولي كبير",
+        "en": "Adewumi wins the title and completes his GM norms"
       },
       "summary": {
-        "ar": "فاز تاني أديومي بالفئة المفتوحة في بطولة أمريكا الشمالية للناشئين التي أقيمت في مدينة شارلوت برصيد 7.5 من 9، وحقق بذلك آخر شروط لقب الأستاذ الدولي الكبير. وفي فئة الفتيات، حصدت صوفي لي اللقب بعد سلسلة من سبعة انتصارات متتالية.",
-        "en": "Tani Adewumi topped the Open section of the North American Junior Championships in Charlotte with 7.5 out of 9, completing the requirements for the grandmaster title. In the Girls section, Sophie Li took first place after a run of seven straight wins."
+        "ar": "أُقيمت البطولة في مدينة شارلوت الأمريكية من 18 إلى 23 ديسمبر بنظام تسع جولات. وفاز تاني أديومي بالقسم المفتوح برصيد 7.5 نقاط، فحقق معيار الأستاذ الدولي الكبير الثالث وتجاوز تصنيف 2500. وفي قسم الفتيات فازت صوفي لي بالرصيد نفسه، ونالت لقب أستاذة دولية للسيدات مع معيار أستاذة كبيرة.",
+        "en": "The nine-round event ran in Charlotte, USA, from 18 to 23 December. Tani Adewumi won the open section with 7.5 points, earning his third grandmaster norm and passing a 2500 rating. In the girls' section Sophie Li scored the same total, gaining the WIM title and a WGM norm."
       },
       "players": [
         "Tani Adewumi",
         "Sophie Li"
       ],
-      "result": "Adewumi 7.5/9 · Sophie Li wins Girls",
-      "sourceName": "ChessBase",
-      "sourceUrl": "https://en.chessbase.com/post/north-american-junior-ch-2026-report"
+      "result": "Adewumi 7.5/9 · Sophie Li 7.5/9",
+      "sourceName": "FIDE",
+      "sourceUrl": "https://www.fide.com/2026-north-american-junior-championship/"
     },
     {
-      "id": "fide-circuit-2026-27-sindarov-leads",
-      "date": "2026-12-24",
+      "id": "fide-circuit-2026-27-december",
+      "date": "2026-12-22",
       "category": "classical",
       "tournament": {
         "ar": "سلسلة بطولات الاتحاد الدولي للشطرنج 2026–2027",
         "en": "FIDE Circuit 2026–27"
       },
       "title": {
-        "ar": "سينداروف في صدارة سلسلة الاتحاد الدولي بفارق ضئيل",
-        "en": "Sindarov holds a narrow lead in the FIDE Circuit"
+        "ar": "سينداروف يحافظ على الصدارة وسو يقترب",
+        "en": "Sindarov stays on top as So closes in"
       },
       "summary": {
-        "ar": "ما زال بطل العالم جافوخير سينداروف أول ترتيب سلسلة الاتحاد الدولي للشطرنج، لكن ويسلي سو يقترب منه بفارق أقل من نقطة واحدة، ويحل فابيانو كاروانا ثالثًا. وفي ترتيب السيدات تتقدم بيبيسارا أساوباييفا على تشو جينر، علمًا بأن سينداروف وسو لا يشاركان في بطولتي إسطنبول.",
-        "en": "World Champion Javokhir Sindarov is still first in the FIDE Circuit table, but Wesley So is less than a point behind and Fabiano Caruana sits third. Bibisara Assaubayeva is ahead of Zhu Jiner in the women's ranking; neither Sindarov nor So is playing in the Istanbul events."
+        "ar": "لا يزال جافوخير سينداروف في المركز الأول بترتيب سلسلة الاتحاد الدولي للشطرنج. وبفضل فوزه بكأس سينكفيلد وبطولة الولايات المتحدة، صعد ويسلي سو إلى المركز الثاني بفارق 0.78 نقطة فقط، ويحتل فابيانو كاروانا المركز الثالث.",
+        "en": "Javokhir Sindarov is still first in the FIDE Circuit standings. Wins at the Sinquefield Cup and the U.S. Championship lifted Wesley So to second place, only 0.78 points behind, with Fabiano Caruana third."
       },
       "players": [
         "Javokhir Sindarov",
         "Wesley So",
-        "Fabiano Caruana",
-        "Bibisara Assaubayeva"
-      ],
-      "result": "Sindarov leads So by 0.78 pts",
-      "sourceName": "ChessBase",
-      "sourceUrl": "https://en.chessbase.com/post/fide-circuit-update-december-2026"
-    },
-    {
-      "id": "szmetan-giardelli-2026-tari",
-      "date": "2026-12-23",
-      "category": "classical",
-      "tournament": {
-        "ar": "بطولة شميتان-جيارديلي للأساتذة 2026",
-        "en": "Szmetan-Giardelli Masters 2026"
-      },
-      "title": {
-        "ar": "تاري يحتفظ بلقب بطولة بوينس آيرس للأساتذة",
-        "en": "Tari defends his Buenos Aires Masters title"
-      },
-      "summary": {
-        "ar": "فاز النرويجي آريان تاري للعام الثاني على التوالي ببطولة شميتان-جيارديلي في بوينس آيرس، وجمع 6.5 نقاط من 9 دون أي خسارة. وتقاسم المركز الثاني بفارق نصف نقطة كلٌّ من الموهبة الأرجنتينية فاوستينو أورو، البالغ ثلاثة عشر عامًا، والمخضرم البيروفي خوليو غراندا.",
-        "en": "Norway's Aryan Tari won the Szmetan-Giardelli Masters in Buenos Aires for the second year running, scoring an unbeaten 6.5 out of 9. Thirteen-year-old Argentine talent Faustino Oro and Peruvian veteran Julio Granda shared second place, half a point back."
-      },
-      "players": [
-        "Aryan Tari",
-        "Faustino Oro",
-        "Julio Granda"
-      ],
-      "result": "Tari 6.5/9 · Oro, Granda 6",
-      "sourceName": "ChessBase",
-      "sourceUrl": "https://en.chessbase.com/post/szmetan-giardelli-masters-2026-report"
-    },
-    {
-      "id": "scc-2026-nihal-nakamura",
-      "date": "2026-12-22",
-      "category": "rapid_blitz",
-      "tournament": {
-        "ar": "بطولة الشطرنج السريع (Speed Chess Championship) 2026",
-        "en": "Speed Chess Championship 2026"
-      },
-      "title": {
-        "ar": "نيهال سارين يُقصي ناكامورا ويضرب موعدًا مع كارلسن في لندن",
-        "en": "Nihal Sarin knocks out Nakamura and meets Carlsen in London"
-      },
-      "summary": {
-        "ar": "تغلّب الهندي نيهال سارين على هيكارو ناكامورا بنتيجة 11.5 مقابل 9.5 في ربع نهائي بطولة الشطرنج السريع، ليتأهل إلى الأدوار النهائية التي تقام في لندن في فبراير، حيث يواجه ماغنوس كارلسن في نصف النهائي.",
-        "en": "India's Nihal Sarin beat Hikaru Nakamura 11.5-9.5 in the Speed Chess Championship quarterfinals, earning a place in the London finals in February, where he will face Magnus Carlsen in the semifinals."
-      },
-      "players": [
-        "Nihal Sarin",
-        "Hikaru Nakamura",
-        "Magnus Carlsen"
-      ],
-      "result": "Nihal 11.5–9.5 Nakamura",
-      "sourceName": "ChessBase India",
-      "sourceUrl": "https://chessbase.in/news/nihal-sarin-beats-hikaru-nakamura-at-speed-chess-championships-2026-27"
-    },
-    {
-      "id": "scc-2026-carlsen-abdusattorov",
-      "date": "2026-12-21",
-      "category": "rapid_blitz",
-      "tournament": {
-        "ar": "بطولة الشطرنج السريع (Speed Chess Championship) 2026",
-        "en": "Speed Chess Championship 2026"
-      },
-      "title": {
-        "ar": "كارلسن يتجاوز عبد الستاروف ويتأهل إلى لندن",
-        "en": "Carlsen gets past Abdusattorov to reach London"
-      },
-      "summary": {
-        "ar": "رغم شعوره بالإعياء، فاز ماغنوس كارلسن على نوديربيك عبد الستاروف بنتيجة 12.5 مقابل 10.5 في ربع نهائي بطولة الشطرنج السريع. وكانت المباراة متعادلة 10-10 قبل دقائق من نهايتها، ثم حسم كارلسن آخر مباراتين ليتأهل إلى الأدوار النهائية في لندن.",
-        "en": "Despite feeling unwell, Magnus Carlsen defeated Nodirbek Abdusattorov 12.5-10.5 in the Speed Chess Championship quarterfinals. The match was level at 10-10 with minutes to go before Carlsen won the last two games to book his place in the London finals."
-      },
-      "players": [
-        "Magnus Carlsen",
-        "Nodirbek Abdusattorov"
-      ],
-      "result": "Carlsen 12.5–10.5 Abdusattorov",
-      "sourceName": "ChessBase India",
-      "sourceUrl": "https://chessbase.in/news/carlsen-beats-movahed-and-abdusattorov-to-reach-london"
-    },
-    {
-      "id": "scc-2026-sindarov-caruana",
-      "date": "2026-12-16",
-      "category": "rapid_blitz",
-      "tournament": {
-        "ar": "بطولة الشطرنج السريع (Speed Chess Championship) 2026",
-        "en": "Speed Chess Championship 2026"
-      },
-      "title": {
-        "ar": "سينداروف يهزم كاروانا بعد أيام من تتويجه بطلًا للعالم",
-        "en": "Sindarov defeats Caruana days after winning the world title"
-      },
-      "summary": {
-        "ar": "بعد أقل من أسبوع على فوزه ببطولة العالم، تغلّب جافوخير سينداروف على فابيانو كاروانا بنتيجة 13.5 مقابل 8.5 في بطولة الشطرنج السريع، وتفوّق عليه في الأزمنة الثلاثة: 5+1 و3+1 و1+1.",
-        "en": "Less than a week after winning the world title, Javokhir Sindarov beat Fabiano Caruana 13.5-8.5 in the Speed Chess Championship, coming out ahead in all three time controls: 5+1, 3+1 and 1+1."
-      },
-      "players": [
-        "Javokhir Sindarov",
         "Fabiano Caruana"
       ],
-      "result": "Sindarov 13.5–8.5 Caruana",
-      "sourceName": "ChessBase India",
-      "sourceUrl": "https://chessbase.in/news/sindarov-beats-caruana-at-the-speed-chess-championships-2026"
+      "result": "Sindarov leads So by 0.78 pts",
+      "sourceName": "FIDE",
+      "sourceUrl": "https://www.fide.com/fide-circuit-2026-27-sindarov-leads-before-the-final-competition-of-the-year/"
     },
     {
-      "id": "wch-2026-sindarov-champion",
+      "id": "fide-world-youth-rapid-blitz-cairo-2026",
+      "date": "2026-12-15",
+      "category": "rapid_blitz",
+      "tournament": {
+        "ar": "بطولة العالم للشطرنج السريع والخاطف للناشئين 2026 (القاهرة)",
+        "en": "FIDE World U7–17 Rapid & Blitz Championships 2026 (Cairo)"
+      },
+      "title": {
+        "ar": "السوري مازن فندي يفوز بذهبيتين في القاهرة",
+        "en": "Syria's Mazen Fandy takes double gold in Cairo"
+      },
+      "summary": {
+        "ar": "اختُتمت في القاهرة بطولة العالم للشطرنج السريع والخاطف للفئات العمرية من 7 إلى 17 سنة. وتصدّرت أوزبكستان جدول الميداليات بخمس ذهبيات، وفاز السوري مازن فندي بذهبيتي الشطرنج السريع والخاطف في فئة تحت 13 سنة.",
+        "en": "The World Rapid and Blitz Championships for ages 7 to 17 ended in Cairo. Uzbekistan led the medal table with five golds, and Syria's Mazen Fandy won both the rapid and the blitz titles in the under-13 open section."
+      },
+      "players": [
+        "Mazen Fandy"
+      ],
+      "result": "Uzbekistan 5 golds · Fandy rapid + blitz U13",
+      "sourceName": "FIDE",
+      "sourceUrl": "https://www.fide.com/winners-crowned-at-fide-world-u7-17-rapid-and-blitz-championships/"
+    },
+    {
+      "id": "fide-istanbul-rapid-blitz-2026-preview",
+      "date": "2026-12-14",
+      "category": "rapid_blitz",
+      "tournament": {
+        "ar": "بطولتا العالم للشطرنج السريع والخاطف 2026",
+        "en": "FIDE World Rapid & Blitz Championships 2026"
+      },
+      "title": {
+        "ar": "إسطنبول تستعد لختام الموسم بأربعة ألقاب عالمية",
+        "en": "Istanbul gets ready for four world titles"
+      },
+      "summary": {
+        "ar": "تستضيف إسطنبول بطولتي العالم للشطرنج السريع والخاطف من 26 إلى 30 ديسمبر، بجوائز يتجاوز مجموعها مليون يورو. وسيُتوَّج فيهما أربعة أبطال: بطل وبطلة العالم في الشطرنج السريع، ثم بطل وبطلة العالم في الشطرنج الخاطف.",
+        "en": "Istanbul hosts the World Rapid and Blitz Championships from 26 to 30 December, with total prize money above one million euros. Four champions will be crowned: open and women's champions in rapid, then in blitz."
+      },
+      "players": [],
+      "result": "26–30 Dec · prize fund over €1 million",
+      "sourceName": "FIDE",
+      "sourceUrl": "https://www.fide.com/istanbul-prepares-for-a-spectacular-end-to-the-chess-year/"
+    },
+    {
+      "id": "fide-turkish-championship-2026-tarhan",
+      "date": "2026-12-14",
+      "category": "tournament",
+      "tournament": {
+        "ar": "بطولة تركيا للشطرنج 2026",
+        "en": "Turkish Chess Championship 2026"
+      },
+      "title": {
+        "ar": "أدار تارهان بطلًا لتركيا لأول مرة",
+        "en": "Adar Tarhan wins his first Turkish title"
+      },
+      "summary": {
+        "ar": "فاز الأستاذ الدولي الكبير أدار تارهان ببطولة تركيا التي أُقيمت بنظام خروج المغلوب بين ستة عشر لاعبًا، بعد أن تغلّب في النهائي على فاهاب شانال. وفاز أتيلا كورو بالمركز الثالث.",
+        "en": "Grandmaster Adar Tarhan won the Turkish Championship, a sixteen-player knockout, by beating Vahap Şanal in the final. Atilla Kuru took third place."
+      },
+      "players": [
+        "Adar Tarhan",
+        "Vahap Şanal",
+        "Atilla Kuru"
+      ],
+      "result": "Final: Tarhan beat Şanal",
+      "sourceName": "FIDE",
+      "sourceUrl": "https://www.fide.com/adar-tarhan-wins-2026-turkish-championship/"
+    },
+    {
+      "id": "fide-world-championship-2026-sindarov",
       "date": "2026-12-10",
-      "category": "classical",
+      "category": "championship",
       "tournament": {
         "ar": "بطولة العالم للشطرنج 2026",
         "en": "FIDE World Chess Championship 2026"
       },
       "title": {
-        "ar": "سينداروف بطلًا جديدًا للعالم في الشطرنج",
-        "en": "Sindarov becomes the new World Chess Champion"
+        "ar": "سينداروف بطل العالم التاسع عشر",
+        "en": "Sindarov becomes the 19th world champion"
       },
       "summary": {
-        "ar": "أصبح الأوزبكي جافوخير سينداروف بطلًا للعالم في الشطرنج بعد تعادله في المباراة الثالثة عشرة أمام الهندي غوكيش دوماراجو في جنيف، ليحسم اللقاء بنتيجة 7.5 مقابل 5.5 قبل مباراة من النهاية. ويبلغ سينداروف 21 عامًا، وهو البطل التاسع عشر للعالم بلا منازع.",
-        "en": "Uzbekistan's Javokhir Sindarov became World Chess Champion after drawing game 13 against India's Gukesh Dommaraju in Geneva, clinching the match 7.5-5.5 with a game to spare. At 21, he is the 19th undisputed world champion."
+        "ar": "في جنيف، دخل الأوزبكي جافوخير سينداروف (21 عامًا) المباراة الثالثة عشرة متقدمًا بنقطتين، فكان التعادل يكفيه. وبعد أكثر من خمس ساعات من اللعب تعادل مع الهندي غوكيش دوماراجو، ليصبح بطل العالم التاسع عشر في الشطرنج.",
+        "en": "In Geneva, 21-year-old Javokhir Sindarov of Uzbekistan went into game 13 two points ahead, so a draw was enough. After more than five hours of play he drew with India's Gukesh Dommaraju to become the 19th world chess champion."
       },
       "players": [
         "Javokhir Sindarov",
         "Gukesh Dommaraju"
       ],
       "result": "Sindarov 7.5–5.5 Gukesh",
-      "sourceName": "World Chess",
-      "sourceUrl": "https://worldchess.com/news/javokhir-sindarov-wins-world-chess-championship-2026"
+      "sourceName": "FIDE",
+      "sourceUrl": "https://www.fide.com/javokhir-sindarov-is-the-new-world-champion/"
     }
   ]
 }

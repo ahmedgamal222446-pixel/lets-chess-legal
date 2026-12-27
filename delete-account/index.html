@@ -84,9 +84,6 @@
   <footer><a href="../" data-t="back"></a> · <a href="../privacy-policy-en.html">Privacy Policy</a> · <a href="../privacy-policy-ar.html">سياسة الخصوصية</a></footer>
 </main>
 <script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
-import { initializeAuth, inMemoryPersistence, signInAnonymously, signInWithEmailAndPassword, deleteUser, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
-import { initializeFirestore, collection, addDoc, getDocs, getDoc, query, where, deleteDoc, doc, limit } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 
 const T = {
   en: {
@@ -171,9 +168,16 @@ $('langBtn').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar
 render();
 const tt = (k, v) => (T[lang] || T.en)[k].replace('{r}', v || '');
 
-const app = initializeApp({"apiKey":"AIzaSyBsSiNgueAs8_YOcckXOpiRnqI2MBWGaFQ","authDomain":"let-s-chess.firebaseapp.com","projectId":"let-s-chess","storageBucket":"let-s-chess.firebasestorage.app","messagingSenderId":"1096010404500","appId":"1:1096010404500:web:0432355900f6fccfd65a81"}, 'account-deletion');
-const auth = initializeAuth(app, { persistence: inMemoryPersistence });
-const db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+// Firebase loads only when a form is submitted, so the page always renders even on slow connections.
+const V = 'https://www.gstatic.com/firebasejs/12.19.0/';
+let fbp = null;
+const fb = () => (fbp ??= (async () => {
+  const [a, au, f] = await Promise.all([import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-firestore.js')]);
+  const app = a.initializeApp({"apiKey":"AIzaSyBsSiNgueAs8_YOcckXOpiRnqI2MBWGaFQ","authDomain":"let-s-chess.firebaseapp.com","projectId":"let-s-chess","storageBucket":"let-s-chess.firebasestorage.app","messagingSenderId":"1096010404500","appId":"1:1096010404500:web:0432355900f6fccfd65a81"}, 'account-deletion');
+  const auth = au.initializeAuth(app, { persistence: au.inMemoryPersistence });
+  const db = f.initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+  return { auth, db, ...au, ...f };
+})().catch((e) => { fbp = null; throw e; }));
 const OWNER = "nkb7HFyRMdaCxSk3tZOW7dbPp4j1";
 const refOf = (id) => { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return '#LC-' + String(1000 + (h % 9000)); };
 const clean = (s, n) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -186,6 +190,7 @@ $('reqForm').addEventListener('submit', async (e) => {
   if (!/^LC-[0-9]{4,6}$/.test(code)) return msg(out, tt('badCode'), false);
   btn.disabled = true; msg(out, tt('working'), true);
   try {
+    const { auth, db, signInAnonymously, addDoc, collection } = await fb();
     const u = auth.currentUser || (await signInAnonymously(auth)).user;
     const name = clean($('nm').value, 40) || 'Player';
     const note = clean($('nt').value, 250);
@@ -202,7 +207,9 @@ $('emailForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const out = $('emailMsg'); const btn = e.submitter || e.target.querySelector('button');
   btn.disabled = true; msg(out, tt('working'), true);
-  let u;
+  let u, F;
+  try { F = await fb(); } catch (_) { btn.disabled = false; return msg(out, tt('failed'), false); }
+  const { auth, db, signInWithEmailAndPassword, signOut, deleteUser, addDoc, collection, getDocs, getDoc, query, where, deleteDoc, doc, limit } = F;
   try { u = (await signInWithEmailAndPassword(auth, $('em').value.trim(), $('pw').value)).user; }
   catch (err) { btn.disabled = false; return msg(out, ['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found', 'auth/invalid-email'].includes(err.code) ? tt('badLogin') : tt('failed'), false); }
   if (u.uid === OWNER) { await signOut(auth); btn.disabled = false; return msg(out, tt('owner'), false); }
@@ -219,6 +226,6 @@ $('emailForm').addEventListener('submit', async (e) => {
     msg(out, tt('deleted'), true); e.target.reset();
   } catch (err) { console.warn(err); msg(out, tt('failed'), false); btn.disabled = false; }
 });
-<\/script>
+</script>
 </body>
 </html>

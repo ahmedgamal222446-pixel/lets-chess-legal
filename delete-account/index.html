@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e14">
+<title>Delete your account — Chess Play and Earn Live</title>
+<meta name="description" content="Request deletion of your Chess Play and Earn Live account and data. طلب حذف حسابك وبياناتك في Chess Play and Earn Live.">
+<link rel="icon" href="../play/favicon-32.png">
+<style>
+  body{margin:0;background:#0b0e14;background-image:radial-gradient(900px 500px at 50% -120px,#1b2232 0%,#0b0e14 70%);color:#f4f0e6;font:16px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;min-height:100vh;padding:24px;box-sizing:border-box}
+  main{max-width:640px;margin:0 auto;background:#131823;border:1px solid #2b3346;border-radius:20px;padding:28px 24px;box-sizing:border-box;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+  h1{font-size:26px;margin:0 0 4px;background:linear-gradient(90deg,#f0d9a6,#d9b779);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:18px;margin:26px 0 8px;color:#f0d9a6}
+  .muted{color:#a7adbb;font-size:14px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  button,.btn{font:inherit;font-weight:700;border-radius:12px;border:1px solid #2b3346;background:#1b2232;color:#f4f0e6;padding:10px 16px;cursor:pointer}
+  button.primary{background:linear-gradient(90deg,#52cf9d,#6fe0b4);color:#0b0e14;border:0}
+  button.danger{background:#5b1d22;border-color:#e5484d;color:#ffd7d9}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+  input,textarea{width:100%;box-sizing:border-box;font:inherit;background:#0f131c;border:1px solid #2b3346;border-radius:10px;color:#f4f0e6;padding:10px 12px}
+  textarea{min-height:70px}
+  .card{background:#1b2232;border:1px solid #2b3346;border-radius:14px;padding:16px;margin-top:10px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:12px}
+  .check input{width:auto;margin-top:5px}
+  ol,ul{padding-inline-start:22px;margin:6px 0}
+  .ok{color:#6fe0b4;font-weight:700}
+  .err{color:#ff9ea2;font-weight:700}
+  .ltr{direction:ltr;unicode-bidi:embed}
+  a{color:#6fe0b4}
+  footer{margin-top:24px;font-size:13px;color:#a7adbb}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <h1>Chess Play and Earn Live</h1>
+      <div class="muted ltr">com.chessplayandearnlive.app</div>
+    </div>
+    <button id="langBtn" type="button" aria-label="Language">العربية</button>
+  </div>
+
+  <h2 data-t="title"></h2>
+  <p data-t="intro"></p>
+
+  <h2 data-t="inAppTitle"></h2>
+  <ol><li data-t="inApp1"></li><li data-t="inApp2"></li><li data-t="inApp3"></li></ol>
+
+  <h2 data-t="emailTitle"></h2>
+  <p class="muted" data-t="emailSub"></p>
+  <form id="emailForm" class="card" autocomplete="on">
+    <label for="em" data-t="email"></label>
+    <input id="em" type="email" dir="ltr" autocomplete="email" required maxlength="120">
+    <label for="pw" data-t="password"></label>
+    <input id="pw" type="password" dir="ltr" autocomplete="current-password" required minlength="6">
+    <div class="check"><input id="emOk" type="checkbox" required><label for="emOk" style="margin:0;font-weight:400" data-t="confirmPermanent"></label></div>
+    <p style="margin-top:14px"><button class="danger" type="submit" data-t="deleteNow"></button></p>
+    <p id="emailMsg" role="status"></p>
+  </form>
+
+  <h2 data-t="reqTitle"></h2>
+  <p class="muted" data-t="reqSub"></p>
+  <form id="reqForm" class="card">
+    <label for="fc" data-t="friendCode"></label>
+    <input id="fc" dir="ltr" required maxlength="16" placeholder="LC-1234" pattern="[Ll][Cc]-?[0-9]{4,6}">
+    <label for="nm" data-t="displayName"></label>
+    <input id="nm" required maxlength="40">
+    <label for="nt" data-t="note"></label>
+    <textarea id="nt" maxlength="250"></textarea>
+    <div class="check"><input id="reqOk" type="checkbox" required><label for="reqOk" style="margin:0;font-weight:400" data-t="confirmOwn"></label></div>
+    <p style="margin-top:14px"><button class="primary" type="submit" data-t="sendReq"></button></p>
+    <p id="reqMsg" role="status"></p>
+  </form>
+
+  <h2 data-t="whatTitle"></h2>
+  <p data-t="whatDel"></p>
+  <ul><li data-t="d1"></li><li data-t="d2"></li><li data-t="d3"></li><li data-t="d4"></li><li data-t="d5"></li></ul>
+  <p data-t="whatKeep"></p>
+  <ul><li data-t="k1"></li><li data-t="k2"></li></ul>
+  <p data-t="timeline"></p>
+  <p data-t="device"></p>
+
+  <footer><a href="../" data-t="back"></a> · <a href="../privacy-policy-en.html">Privacy Policy</a> · <a href="../privacy-policy-ar.html">سياسة الخصوصية</a></footer>
+</main>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
+import { initializeAuth, inMemoryPersistence, signInAnonymously, signInWithEmailAndPassword, deleteUser, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+import { initializeFirestore, collection, addDoc, getDocs, getDoc, query, where, deleteDoc, doc, limit } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+
+const T = {
+  en: {
+    title: 'Delete your account and data',
+    intro: 'Chess Play and Earn Live lets you delete your account and the data linked to it at any time, even if you no longer have the app installed.',
+    inAppTitle: 'If you still have the app',
+    inApp1: 'Open Chess Play and Earn Live and tap Settings (the gear icon).',
+    inApp2: 'Tap “Delete account and data”.',
+    inApp3: 'Confirm. Your account is deleted right away.',
+    emailTitle: 'Option 1: Delete now (accounts with email sign-in)',
+    emailSub: 'If you linked an email address to your account in the app, sign in here and your account is deleted immediately.',
+    email: 'Email', password: 'Password',
+    confirmPermanent: 'I understand that my account and data will be permanently deleted.',
+    deleteNow: 'Delete my account now',
+    reqTitle: 'Option 2: Send a deletion request',
+    reqSub: 'For accounts without email sign-in. Enter the friend code shown on your profile (for example LC-1234) and your display name. We check that they match and delete the account within 30 days.',
+    friendCode: 'Friend code', displayName: 'Display name in the app', note: 'Note (optional)',
+    confirmOwn: 'I confirm this is my own account and I want it and its data deleted.',
+    sendReq: 'Send deletion request',
+    whatTitle: 'What is deleted and what is kept',
+    whatDel: 'Deleted:',
+    d1: 'Your online profile: display name, friend code, avatar colour and online statistics.',
+    d2: 'Your sign-in account (anonymous or email).',
+    d3: 'Your friends list, friend requests and block list.',
+    d4: 'Your direct messages and match chat messages.',
+    d5: 'Support requests linked to your account, once the deletion is completed.',
+    whatKeep: 'Kept for a limited time:',
+    k1: 'Records of coin purchases, live gifts and creator payouts, for up to 5 years when required for accounting, tax, fraud-prevention or legal reasons. They are not used for any other purpose.',
+    k2: 'Abuse reports about other players that you sent, for up to 12 months to keep the community safe, without your profile.',
+    timeline: 'Requests are completed within 30 days. Deleted data cannot be recovered.',
+    device: 'Progress saved only on your phone (games, puzzles, settings, coins) is removed when you delete the account in the app, or when you uninstall the app. Premium bought through Google Play belongs to your Google account; cancel subscriptions in Google Play → Payments & subscriptions.',
+    back: 'Legal & support home',
+    working: 'Please wait…', sent: 'Your request was sent. Reference: {r}. Keep this number. Your account will be deleted within 30 days.',
+    deleted: 'Your account and data have been deleted.', badLogin: 'The email or password is incorrect.', owner: 'This account cannot be deleted here.',
+    failed: 'Something went wrong. Check your connection and try again.', badCode: 'Enter a valid friend code, for example LC-1234.'
+  },
+  ar: {
+    title: 'حذف حسابك وبياناتك',
+    intro: 'يتيح لك تطبيق Chess Play and Earn Live حذف حسابك والبيانات المرتبطة به في أي وقت، حتى إذا لم يعد التطبيق مثبّتًا على جهازك.',
+    inAppTitle: 'إذا كان التطبيق ما زال على جهازك',
+    inApp1: 'افتح Chess Play and Earn Live واضغط على الإعدادات (رمز الترس).',
+    inApp2: 'اضغط على «حذف الحساب والبيانات».',
+    inApp3: 'أكّد الحذف، وسيُحذف حسابك فورًا.',
+    emailTitle: 'الخيار الأول: الحذف الفوري (للحسابات المرتبطة ببريد إلكتروني)',
+    emailSub: 'إذا ربطت بريدًا إلكترونيًا بحسابك داخل التطبيق، فسجّل الدخول هنا وسيُحذف حسابك فورًا.',
+    email: 'البريد الإلكتروني', password: 'كلمة المرور',
+    confirmPermanent: 'أدرك أن حسابي وبياناتي ستُحذف نهائيًا.',
+    deleteNow: 'احذف حسابي الآن',
+    reqTitle: 'الخيار الثاني: إرسال طلب حذف',
+    reqSub: 'للحسابات غير المرتبطة ببريد إلكتروني. أدخل رمز الصداقة الظاهر في صفحتك الشخصية (مثل LC-1234) والاسم الظاهر. سنتحقق من تطابقهما ثم نحذف الحساب خلال 30 يومًا.',
+    friendCode: 'رمز الصداقة', displayName: 'الاسم الظاهر في التطبيق', note: 'ملاحظة (اختياري)',
+    confirmOwn: 'أؤكد أن هذا حسابي، وأرغب في حذفه وحذف بياناته.',
+    sendReq: 'إرسال طلب الحذف',
+    whatTitle: 'ما الذي يُحذف وما الذي يُحتفظ به',
+    whatDel: 'يُحذف:',
+    d1: 'ملفك على الإنترنت: الاسم الظاهر، ورمز الصداقة، ولون الصورة الرمزية، وإحصاءات اللعب عبر الإنترنت.',
+    d2: 'حساب تسجيل الدخول (المجهول أو المرتبط بالبريد الإلكتروني).',
+    d3: 'قائمة الأصدقاء، وطلبات الصداقة، وقائمة الحظر.',
+    d4: 'رسائلك المباشرة ورسائل المحادثة أثناء المباريات.',
+    d5: 'طلبات الدعم المرتبطة بحسابك، بعد إتمام الحذف.',
+    whatKeep: 'يُحتفظ به مدة محدودة:',
+    k1: 'سجلات شراء العملات وهدايا البث ومدفوعات صنّاع المحتوى، لمدة تصل إلى 5 سنوات عندما يلزم ذلك لأغراض المحاسبة أو الضرائب أو منع الاحتيال أو المتطلبات القانونية، ولا تُستخدم لأي غرض آخر.',
+    k2: 'البلاغات التي أرسلتها عن لاعبين آخرين، لمدة تصل إلى 12 شهرًا للحفاظ على سلامة المجتمع، دون ملفك الشخصي.',
+    timeline: 'تُنفَّذ الطلبات خلال 30 يومًا، ولا يمكن استعادة البيانات بعد حذفها.',
+    device: 'التقدّم المحفوظ على هاتفك فقط (المباريات والألغاز والإعدادات والعملات) يُزال عند حذف الحساب من داخل التطبيق أو عند إزالة التطبيق. أما بريميوم المشترى عبر Google Play فهو مرتبط بحسابك في Google، ويمكنك إلغاء الاشتراكات من Google Play ← الدفعات والاشتراكات.',
+    back: 'الصفحة الرئيسية للشروط والدعم',
+    working: 'يُرجى الانتظار…', sent: 'تم إرسال طلبك. الرقم المرجعي: {r}. احتفظ بهذا الرقم. سيُحذف حسابك خلال 30 يومًا.',
+    deleted: 'تم حذف حسابك وبياناتك.', badLogin: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.', owner: 'لا يمكن حذف هذا الحساب من هنا.',
+    failed: 'حدث خطأ. تحقّق من الاتصال ثم حاول مرة أخرى.', badCode: 'أدخل رمز صداقة صحيحًا، مثل LC-1234.'
+  }
+};
+let lang = new URLSearchParams(location.search).get('lang') || ((navigator.language || 'en').toLowerCase().startsWith('ar') ? 'ar' : 'en');
+const $ = (id) => document.getElementById(id);
+function render() {
+  const d = T[lang] || T.en;
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = d[el.dataset.t] || ''; });
+  $('langBtn').textContent = lang === 'ar' ? 'English' : 'العربية';
+  document.title = d.title + ' — Chess Play and Earn Live';
+}
+$('langBtn').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; render(); });
+render();
+const tt = (k, v) => (T[lang] || T.en)[k].replace('{r}', v || '');
+
+const app = initializeApp({"apiKey":"AIzaSyBsSiNgueAs8_YOcckXOpiRnqI2MBWGaFQ","authDomain":"let-s-chess.firebaseapp.com","projectId":"let-s-chess","storageBucket":"let-s-chess.firebasestorage.app","messagingSenderId":"1096010404500","appId":"1:1096010404500:web:0432355900f6fccfd65a81"}, 'account-deletion');
+const auth = initializeAuth(app, { persistence: inMemoryPersistence });
+const db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+const OWNER = "nkb7HFyRMdaCxSk3tZOW7dbPp4j1";
+const refOf = (id) => { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return '#LC-' + String(1000 + (h % 9000)); };
+const clean = (s, n) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+const msg = (el, text, ok) => { el.textContent = text; el.className = ok ? 'ok' : 'err'; };
+
+$('reqForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const out = $('reqMsg'); const btn = e.submitter || e.target.querySelector('button');
+  let code = clean($('fc').value, 16).toUpperCase().replace(/^LC(?!-)/, 'LC-');
+  if (!/^LC-[0-9]{4,6}$/.test(code)) return msg(out, tt('badCode'), false);
+  btn.disabled = true; msg(out, tt('working'), true);
+  try {
+    const u = auth.currentUser || (await signInAnonymously(auth)).user;
+    const name = clean($('nm').value, 40) || 'Player';
+    const note = clean($('nt').value, 250);
+    const ref = await addDoc(collection(db, 'supportTickets'), {
+      uid: u.uid, displayName: name, friendCode: code, category: 'delete_account',
+      message: ('Web deletion request. Friend code: ' + code + '. Name: ' + name + (note ? '. Note: ' + note : '')).slice(0, 500),
+      lang, source: 'web', createdAt: Date.now()
+    });
+    msg(out, tt('sent', refOf(ref.id)), true); e.target.reset();
+  } catch (err) { console.warn(err); msg(out, tt('failed'), false); btn.disabled = false; }
+});
+
+$('emailForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const out = $('emailMsg'); const btn = e.submitter || e.target.querySelector('button');
+  btn.disabled = true; msg(out, tt('working'), true);
+  let u;
+  try { u = (await signInWithEmailAndPassword(auth, $('em').value.trim(), $('pw').value)).user; }
+  catch (err) { btn.disabled = false; return msg(out, ['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found', 'auth/invalid-email'].includes(err.code) ? tt('badLogin') : tt('failed'), false); }
+  if (u.uid === OWNER) { await signOut(auth); btn.disabled = false; return msg(out, tt('owner'), false); }
+  const uid = u.uid; const swallow = async (f) => { try { await f(); } catch (_) { /* finished by the owner from the ticket */ } };
+  try {
+    let profile = null; await swallow(async () => { const p = await getDoc(doc(db, 'users', uid)); profile = p.exists() ? p.data() : null; });
+    await swallow(() => addDoc(collection(db, 'supportTickets'), { uid, displayName: clean(profile && profile.displayName, 40) || 'Player', friendCode: clean(profile && profile.friendCode, 16), category: 'delete_account', message: 'Account deleted by the player on the deletion web page. Remove any remaining data for this uid.', lang, source: 'web', createdAt: Date.now() }));
+    await swallow(async () => { const cs = await getDocs(query(collection(db, 'chats'), where('uids', 'array-contains', uid), limit(200))); for (const c of cs.docs) { const ms = await getDocs(query(collection(db, 'chats', c.id, 'messages'), where('uid', '==', uid), limit(500))); for (const m of ms.docs) await swallow(() => deleteDoc(m.ref)); } });
+    for (const side of ['whiteUid', 'blackUid']) await swallow(async () => { const ms = await getDocs(query(collection(db, 'matches'), where(side, '==', uid), limit(200))); for (const m of ms.docs) { const mine = await getDocs(query(collection(db, 'matches', m.id, 'messages'), where('uid', '==', uid), limit(500))); for (const x of mine.docs) await swallow(() => deleteDoc(x.ref)); } });
+    for (const f of ['fromUid', 'toUid']) await swallow(async () => { const rs = await getDocs(query(collection(db, 'friendRequests'), where(f, '==', uid), limit(500))); for (const r of rs.docs) await swallow(() => deleteDoc(r.ref)); });
+    await swallow(async () => { const bl = await getDocs(collection(db, 'users', uid, 'blocked')); for (const b of bl.docs) await swallow(() => deleteDoc(b.ref)); });
+    await deleteDoc(doc(db, 'users', uid));
+    await deleteUser(u);
+    msg(out, tt('deleted'), true); e.target.reset();
+  } catch (err) { console.warn(err); msg(out, tt('failed'), false); btn.disabled = false; }
+});
+<\/script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 rules_version = '2';
-// Let's Chess — Cloud Firestore security rules (online play, friends, chat, reports, live spectators, Call a Friend, support tickets, Live Arena gifts, creator payout requests, owner accountant bot, owner control panel, auto-moderation bot).
+// Chess Play and Earn Live — Cloud Firestore security rules (online play, friends, chat, reports, live spectators, Call a Friend, support tickets, Live Arena gifts, creator payout requests, owner accountant bot, owner control panel, auto-moderation bot).
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }

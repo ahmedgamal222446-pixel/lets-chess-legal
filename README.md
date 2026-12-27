@@ -1,6 +1,6 @@
-# Let's Chess — Legal Pages
+# Chess Play and Earn Live — Legal Pages
 
-Public Privacy Policy and Terms of Use pages for **Let's Chess** (`com.letschess.app`).
+Public Privacy Policy and Terms of Use pages for **Chess Play and Earn Live** (`com.chessplayandearnlive.app`).
 
 - `privacy-policy-ar.html` — Arabic Privacy Policy
 - `privacy-policy-en.html` — English Privacy Policy

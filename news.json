@@ -1,55 +1,81 @@
 {
-  "updatedAt": "2026-12-27T13:45:00+03:00",
+  "updatedAt": "2026-12-28T08:45:00+03:00",
   "items": [
     {
-      "id": "fide-world-rapid-2026-open-day1",
-      "date": "2026-12-26",
+      "id": "fide-world-rapid-2026-open-day2",
+      "date": "2026-12-27",
       "category": "rapid_blitz",
       "tournament": {
         "ar": "بطولة العالم للشطرنج السريع 2026",
         "en": "FIDE World Rapid Championship 2026"
       },
       "title": {
-        "ar": "سارانا يتصدّر القسم المفتوح بخمسة انتصارات",
-        "en": "Sarana opens with five straight wins"
+        "ar": "خاقان أحمد يتصدّر بعد تسع جولات",
+        "en": "Khagan Ahmad, 15, tops a six-way tie"
       },
       "summary": {
-        "ar": "انطلقت في إسطنبول منافسات بطولة العالم للشطرنج السريع، وبعد الجولات الخمس الأولى من أصل ثلاث عشرة جولة تصدّر الصربي أليكسي سارانا القسم المفتوح برصيد كامل. ويليه الكازاخستاني ألدييار أنسات والكرواتي ليون ليفايتش بأربع نقاط ونصف، ولا يزال المصنّف الأول عالميًا ماغنوس كارلسن قريبًا من المنافسة.",
-        "en": "The World Rapid Championship began in Istanbul. After five of the thirteen rounds, Serbia's Alexey Sarana has a perfect score in the open section. Aldiyar Ansat of Kazakhstan and Leon Livaic of Croatia follow on 4.5 points, and world number one Magnus Carlsen is still well placed."
+        "ar": "بعد تسع جولات من أصل ثلاث عشرة جولة في إسطنبول، يتقاسم ستة لاعبين الصدارة برصيد سبع نقاط، ويأتي في مقدمتهم الأستاذ الدولي الأذربيجاني خاقان أحمد البالغ خمسة عشر عامًا، والذي لم يخسر أي مباراة رغم أنه بدأ البطولة في المركز المئة والستين في التصنيف. ويشاركه الصدارة كلٌّ من ماغنوس كارلسن وفابيانو كاروانا وبراغناناندا وأرجون إريغايسي ومارك أندريا موريتزي.",
+        "en": "After nine of thirteen rounds in Istanbul, six players share first place on 7 points. Leading them is Azerbaijan's 15-year-old IM Khagan Ahmad, who is unbeaten despite starting as the 160th seed. Magnus Carlsen, Fabiano Caruana, Praggnanandhaa R, Arjun Erigaisi and Marc'Andria Maurizzi are level with him."
       },
       "players": [
-        "Alexey Sarana",
-        "Aldiyar Ansat",
-        "Leon Livaic",
-        "Magnus Carlsen"
+        "Khagan Ahmad",
+        "Magnus Carlsen",
+        "Fabiano Caruana",
+        "Praggnanandhaa R",
+        "Arjun Erigaisi",
+        "Marc'Andria Maurizzi"
       ],
-      "result": "Round 5 of 13: Sarana 5 · Ansat, Livaic 4.5",
+      "result": "Round 9 of 13: six players on 7/9",
       "sourceName": "FIDE",
-      "sourceUrl": "https://www.fide.com/fide-world-rapid-championship-2026-day-1-sarana-leads-open-4-way-tie-in-women/"
+      "sourceUrl": "https://www.fide.com/fide-world-rapid-championship-2026-day-2-15-year-old-im-khagan-ahmad-leads-the-open-lagno-dominates-the-women/"
     },
     {
-      "id": "fide-world-rapid-2026-women-day1",
-      "date": "2026-12-26",
+      "id": "fide-world-rapid-2026-women-day2",
+      "date": "2026-12-27",
       "category": "rapid_blitz",
       "tournament": {
         "ar": "بطولة العالم للشطرنج السريع للسيدات 2026",
         "en": "FIDE Women's World Rapid Championship 2026"
       },
       "title": {
-        "ar": "أربع لاعبات بالعلامة الكاملة بعد اليوم الأول",
-        "en": "Four players perfect after day one"
+        "ar": "لانيو تنفرد بالصدارة بأربعة انتصارات متتالية",
+        "en": "Lagno takes sole lead with four straight wins"
       },
       "summary": {
-        "ar": "بعد أربع جولات من أصل إحدى عشرة جولة في قسم السيدات، تتقاسم أربع لاعبات الصدارة بأربع نقاط كاملة، ومن بينهن بطلة العالم السابقة تان تشونغيي. أما المفاجأة الأبرز فهي الأوزبكية نيلوفرخون إيموم قوزييفا التي بدأت في المركز السادس والعشرين بعد المئة في التصنيف، وتأتي الآن على بعد نصف نقطة من الصدارة.",
-        "en": "After four of eleven rounds in the women's section, four players share first place with 4/4, among them former world champion Tan Zhongyi. The biggest surprise is Uzbekistan's Nilufarkhon Imomkuzieva: she started as the 126th seed and is only half a point behind."
+        "ar": "فازت الروسية كاتيرينا لانيو في جميع مبارياتها الأربع في اليوم الثاني، الذي صادف يوم ميلادها، فانفردت بالصدارة برصيد سبع نقاط من ثماني جولات. وتليها بفارق نصف نقطة كلٌّ من نانا دزاغنيدزه وماريا موزيتشوك وكونيرو هامبي وبولينا شوفالوفا.",
+        "en": "Kateryna Lagno won all four of her games on day two, which was also her birthday, and leads alone on 7/8. Nana Dzagnidze, Mariya Muzychuk, Humpy Koneru and Polina Shuvalova are half a point behind."
       },
       "players": [
-        "Tan Zhongyi",
-        "Nilufarkhon Imomkuzieva"
+        "Kateryna Lagno",
+        "Nana Dzagnidze",
+        "Mariya Muzychuk",
+        "Humpy Koneru",
+        "Polina Shuvalova"
       ],
-      "result": "Round 4 of 11: four players on 4/4",
+      "result": "Round 8 of 11: Lagno 7 · four players on 6.5",
       "sourceName": "FIDE",
-      "sourceUrl": "https://www.fide.com/fide-world-rapid-championship-2026-day-1-sarana-leads-open-4-way-tie-in-women/"
+      "sourceUrl": "https://www.fide.com/fide-world-rapid-championship-2026-day-2-15-year-old-im-khagan-ahmad-leads-the-open-lagno-dominates-the-women/"
+    },
+    {
+      "id": "fide-wstc-grand-final-2026-groups",
+      "date": "2026-12-27",
+      "category": "tournament",
+      "tournament": {
+        "ar": "النهائي الكبير لبطولة العالم للمدارس للفرق 2026",
+        "en": "World Schools Team Championship 2026 Grand Final"
+      },
+      "title": {
+        "ar": "ثمانية فرق مدرسية تتأهل إلى ربع النهائي",
+        "en": "Eight school teams reach the quarterfinals"
+      },
+      "summary": {
+        "ar": "اختُتم دور المجموعات في إسطنبول بتأهل ثمانية فرق من أصل ستة عشر فريقًا، من بينها الفرق الآسيوية الأربعة جميعها، إضافة إلى ثلاث مدارس أوروبية ومدرسة أمريكية واحدة. وكانت مدرسة SEED Uniker من كازاخستان الفريق الوحيد الذي فاز في مبارياته الثلاث، وتُحسم المراكز النهائية في 29 ديسمبر.",
+        "en": "The group stage in Istanbul ended with eight of sixteen schools advancing, including all four Asian teams, three European schools and one from the USA. SEED Uniker School of Kazakhstan was the only team to win all three matches. Final places will be decided on 29 December."
+      },
+      "players": [],
+      "result": "Quarterfinals: 28 Dec · final round: 29 Dec",
+      "sourceName": "FIDE",
+      "sourceUrl": "https://www.fide.com/wstc-grand-final-eight-teams-qualify-for-the-quarterfinals/"
     },
     {
       "id": "fide-north-american-junior-2026",

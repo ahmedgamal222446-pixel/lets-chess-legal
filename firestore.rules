@@ -177,8 +177,14 @@ service cloud.firestore {
 
       // Live Arena spectator chat (separate from the players-only in-match chat).
       match /liveChat/{msgId} {
+        // Broadcaster chat switch: while the match has chatDisabled == true, only the broadcasters (the match players) may post.
+        function liveChatOpen() {
+          let g = get(/databases/$(database)/documents/matches/$(matchId)).data;
+          return !('chatDisabled' in g) || g.chatDisabled != true || g.whiteUid == uid() || g.blackUid == uid();
+        }
         allow read: if signedIn();
         allow create: if signedIn() && request.resource.data.uid == uid()
+          && liveChatOpen()
           && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 300
           && validName(request.resource.data.name) && request.resource.data.createdAt == request.time;
         allow update: if false;

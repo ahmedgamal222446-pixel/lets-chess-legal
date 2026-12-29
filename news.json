@@ -1,81 +1,98 @@
 {
-  "updatedAt": "2026-12-28T08:45:00+03:00",
+  "updatedAt": "2026-12-29T08:45:00+03:00",
   "items": [
     {
-      "id": "fide-world-rapid-2026-open-day2",
-      "date": "2026-12-27",
+      "id": "fide-world-rapid-2026-open-final",
+      "date": "2026-12-28",
       "category": "rapid_blitz",
       "tournament": {
         "ar": "بطولة العالم للشطرنج السريع 2026",
         "en": "FIDE World Rapid Championship 2026"
       },
       "title": {
-        "ar": "خاقان أحمد يتصدّر بعد تسع جولات",
-        "en": "Khagan Ahmad, 15, tops a six-way tie"
+        "ar": "براناف فينكاتيش بطلًا للعالم في الشطرنج السريع",
+        "en": "Pranav Venkatesh wins the World Rapid title"
       },
       "summary": {
-        "ar": "بعد تسع جولات من أصل ثلاث عشرة جولة في إسطنبول، يتقاسم ستة لاعبين الصدارة برصيد سبع نقاط، ويأتي في مقدمتهم الأستاذ الدولي الأذربيجاني خاقان أحمد البالغ خمسة عشر عامًا، والذي لم يخسر أي مباراة رغم أنه بدأ البطولة في المركز المئة والستين في التصنيف. ويشاركه الصدارة كلٌّ من ماغنوس كارلسن وفابيانو كاروانا وبراغناناندا وأرجون إريغايسي ومارك أندريا موريتزي.",
-        "en": "After nine of thirteen rounds in Istanbul, six players share first place on 7 points. Leading them is Azerbaijan's 15-year-old IM Khagan Ahmad, who is unbeaten despite starting as the 160th seed. Magnus Carlsen, Fabiano Caruana, Praggnanandhaa R, Arjun Erigaisi and Marc'Andria Maurizzi are level with him."
+        "ar": "توّج الأستاذ الكبير الهندي براناف فينكاتيش، البالغ عشرين عامًا، بلقب بطولة العالم للشطرنج السريع في إسطنبول، بعد أن جمع عشر نقاط من ثلاث عشرة جولة دون أي خسارة، رغم أنه بدأ البطولة في المركز الخامس والأربعين في التصنيف. وحلّ ماغنوس كارلسن ثانيًا، وأليكسي سارانا ثالثًا.",
+        "en": "Twenty-year-old Indian GM Pranav Venkatesh won the World Rapid Championship in Istanbul with an unbeaten 10/13, after starting as the 45th seed. He is the second Indian to take the title, after Viswanathan Anand in 2017. Magnus Carlsen finished second and Alexey Sarana third."
       },
       "players": [
-        "Khagan Ahmad",
+        "Pranav Venkatesh",
         "Magnus Carlsen",
-        "Fabiano Caruana",
-        "Praggnanandhaa R",
-        "Arjun Erigaisi",
-        "Marc'Andria Maurizzi"
+        "Alexey Sarana"
       ],
-      "result": "Round 9 of 13: six players on 7/9",
+      "result": "Final: Pranav 10/13 (unbeaten)",
       "sourceName": "FIDE",
-      "sourceUrl": "https://www.fide.com/fide-world-rapid-championship-2026-day-2-15-year-old-im-khagan-ahmad-leads-the-open-lagno-dominates-the-women/"
+      "sourceUrl": "https://www.fide.com/fide-world-rapid-championship-2026-day-3-pranav-v-and-lei-tingjie-new-fide-world-rapid-champions/"
     },
     {
-      "id": "fide-world-rapid-2026-women-day2",
-      "date": "2026-12-27",
+      "id": "fide-world-rapid-2026-women-final",
+      "date": "2026-12-28",
       "category": "rapid_blitz",
       "tournament": {
         "ar": "بطولة العالم للشطرنج السريع للسيدات 2026",
         "en": "FIDE Women's World Rapid Championship 2026"
       },
       "title": {
-        "ar": "لانيو تنفرد بالصدارة بأربعة انتصارات متتالية",
-        "en": "Lagno takes sole lead with four straight wins"
+        "ar": "لي تينغجي تحرز لقب بطولة العالم للسيدات",
+        "en": "Lei Tingjie claims the Women's World Rapid crown"
       },
       "summary": {
-        "ar": "فازت الروسية كاتيرينا لانيو في جميع مبارياتها الأربع في اليوم الثاني، الذي صادف يوم ميلادها، فانفردت بالصدارة برصيد سبع نقاط من ثماني جولات. وتليها بفارق نصف نقطة كلٌّ من نانا دزاغنيدزه وماريا موزيتشوك وكونيرو هامبي وبولينا شوفالوفا.",
-        "en": "Kateryna Lagno won all four of her games on day two, which was also her birthday, and leads alone on 7/8. Nana Dzagnidze, Mariya Muzychuk, Humpy Koneru and Polina Shuvalova are half a point behind."
+        "ar": "أحرزت الصينية لي تينغجي، المصنّفة ثالثة، لقب بطولة العالم للشطرنج السريع للسيدات، بعد أن فازت في اليوم الأخير على ماريا موزيتشوك ونانا دزاغنيدزه، ثم على كاتيرينا لانيو في المباراة الحاسمة التي انتهت بنفاد وقت لانيو.",
+        "en": "Third seed Lei Tingjie of China won the Women's World Rapid Championship. On the final day she beat Mariya Muzychuk, Nana Dzagnidze and then Kateryna Lagno, whose clock ran out in the decisive game."
       },
       "players": [
+        "Lei Tingjie",
         "Kateryna Lagno",
-        "Nana Dzagnidze",
         "Mariya Muzychuk",
-        "Humpy Koneru",
-        "Polina Shuvalova"
+        "Nana Dzagnidze"
       ],
-      "result": "Round 8 of 11: Lagno 7 · four players on 6.5",
+      "result": "Final: Lei Tingjie champion",
       "sourceName": "FIDE",
-      "sourceUrl": "https://www.fide.com/fide-world-rapid-championship-2026-day-2-15-year-old-im-khagan-ahmad-leads-the-open-lagno-dominates-the-women/"
+      "sourceUrl": "https://www.fide.com/fide-world-rapid-championship-2026-day-3-pranav-v-and-lei-tingjie-new-fide-world-rapid-champions/"
     },
     {
-      "id": "fide-wstc-grand-final-2026-groups",
-      "date": "2026-12-27",
+      "id": "fide-wstc-grand-final-2026-semifinals",
+      "date": "2026-12-28",
       "category": "tournament",
       "tournament": {
         "ar": "النهائي الكبير لبطولة العالم للمدارس للفرق 2026",
         "en": "World Schools Team Championship 2026 Grand Final"
       },
       "title": {
-        "ar": "ثمانية فرق مدرسية تتأهل إلى ربع النهائي",
-        "en": "Eight school teams reach the quarterfinals"
+        "ar": "مدرستا كورتشاتوف والحكمة تتأهلان إلى المباراة النهائية",
+        "en": "Kurchatov and Wisdom reach the final"
       },
       "summary": {
-        "ar": "اختُتم دور المجموعات في إسطنبول بتأهل ثمانية فرق من أصل ستة عشر فريقًا، من بينها الفرق الآسيوية الأربعة جميعها، إضافة إلى ثلاث مدارس أوروبية ومدرسة أمريكية واحدة. وكانت مدرسة SEED Uniker من كازاخستان الفريق الوحيد الذي فاز في مبارياته الثلاث، وتُحسم المراكز النهائية في 29 ديسمبر.",
-        "en": "The group stage in Istanbul ended with eight of sixteen schools advancing, including all four Asian teams, three European schools and one from the USA. SEED Uniker School of Kazakhstan was the only team to win all three matches. Final places will be decided on 29 December."
+        "ar": "تأهلت مدرسة كورتشاتوف الروسية بعد فوزها على مدرسة هارفست بارك الأمريكية بنتيجة 3–1، ومدرسة الحكمة الأوزبكية بعد فوزها على الثانوية رقم 50 من مينسك بنتيجة 3–1 في الأشواط الفاصلة. وخرج حامل اللقب، مدرسة فيلامال الهندية، من الدور ربع النهائي.",
+        "en": "Russia's Kurchatov School beat Harvest Park Middle School (USA) 3–1, and Uzbekistan's Wisdom School beat Minsk's Gymnasium No. 50 3–1 in a blitz tiebreak. Defending champions Velammal of India went out in the quarterfinals. The final is on 29 December in Istanbul."
       },
       "players": [],
-      "result": "Quarterfinals: 28 Dec · final round: 29 Dec",
+      "result": "Semifinals: Kurchatov 3–1 Harvest Park · Wisdom 3–1 Gymnasium No. 50 (tiebreak)",
       "sourceName": "FIDE",
-      "sourceUrl": "https://www.fide.com/wstc-grand-final-eight-teams-qualify-for-the-quarterfinals/"
+      "sourceUrl": "https://www.fide.com/wstc-grand-final-kurchatov-and-wisdom-to-play-for-the-world-title/"
+    },
+    {
+      "id": "fide-olympiad-2030-astana",
+      "date": "2026-12-28",
+      "category": "tournament",
+      "tournament": {
+        "ar": "الأولمبياد الدولي للشطرنج 2030",
+        "en": "FIDE Chess Olympiad 2030"
+      },
+      "title": {
+        "ar": "أستانا تستضيف الأولمبياد الدولي للشطرنج عام 2030",
+        "en": "Astana to host the 2030 Chess Olympiad"
+      },
+      "summary": {
+        "ar": "منحت الجمعية العمومية الاستثنائية للاتحاد الدولي للشطرنج مدينة أستانا في كازاخستان حق استضافة الأولمبياد الثامن والأربعين عام 2030، بعد تصويت سري حصل فيه الملف الكازاخستاني على 113 صوتًا مقابل 48 صوتًا. وستستضيف المدينة أيضًا أولمبياد ذوي الإعاقة ومؤتمر الاتحاد.",
+        "en": "FIDE's Extraordinary General Assembly awarded Astana, Kazakhstan, the 48th Chess Olympiad in 2030, along with the Olympiad for People with Disabilities and the FIDE Congress. The Kazakh bid won a secret ballot by 113 votes to 48."
+      },
+      "players": [],
+      "result": "Vote: 113 for, 48 against",
+      "sourceName": "FIDE",
+      "sourceUrl": "https://www.fide.com/astana-to-host-the-2030-fide-chess-olympiad/"
     },
     {
       "id": "fide-north-american-junior-2026",
@@ -148,27 +165,6 @@
       "result": "Uzbekistan 5 golds · Fandy rapid + blitz U13",
       "sourceName": "FIDE",
       "sourceUrl": "https://www.fide.com/winners-crowned-at-fide-world-u7-17-rapid-and-blitz-championships/"
-    },
-    {
-      "id": "fide-istanbul-rapid-blitz-2026-preview",
-      "date": "2026-12-14",
-      "category": "rapid_blitz",
-      "tournament": {
-        "ar": "بطولتا العالم للشطرنج السريع والخاطف 2026",
-        "en": "FIDE World Rapid & Blitz Championships 2026"
-      },
-      "title": {
-        "ar": "إسطنبول تستعد لختام الموسم بأربعة ألقاب عالمية",
-        "en": "Istanbul gets ready for four world titles"
-      },
-      "summary": {
-        "ar": "تستضيف إسطنبول بطولتي العالم للشطرنج السريع والخاطف من 26 إلى 30 ديسمبر، بجوائز يتجاوز مجموعها مليون يورو. وسيُتوَّج فيهما أربعة أبطال: بطل وبطلة العالم في الشطرنج السريع، ثم بطل وبطلة العالم في الشطرنج الخاطف.",
-        "en": "Istanbul hosts the World Rapid and Blitz Championships from 26 to 30 December, with total prize money above one million euros. Four champions will be crowned: open and women's champions in rapid, then in blitz."
-      },
-      "players": [],
-      "result": "26–30 Dec · prize fund over €1 million",
-      "sourceName": "FIDE",
-      "sourceUrl": "https://www.fide.com/istanbul-prepares-for-a-spectacular-end-to-the-chess-year/"
     },
     {
       "id": "fide-turkish-championship-2026-tarhan",

@@ -1,6 +1,128 @@
 {
-  "updatedAt": "2026-12-29T08:45:00+03:00",
+  "updatedAt": "2027-01-02T08:45:00+03:00",
   "items": [
+    {
+      "id": "fide-kenya-championship-2026",
+      "date": "2027-01-01",
+      "category": "tournament",
+      "tournament": {
+        "ar": "بطولة كينيا الوطنية للشطرنج 2026",
+        "en": "Kenya National Chess Championship 2026"
+      },
+      "title": {
+        "ar": "ناثانيال مانييكي وإليزابيث كاسيدي بطلان لكينيا",
+        "en": "Nathaniel Manyeki and Elizabeth Cassidy win Kenya's titles"
+      },
+      "summary": {
+        "ar": "فاز اللاعب ناثانيال مانييكي، البالغ أحد عشر عامًا، بلقب البطولة المفتوحة متقدمًا على حامل اللقب جادون سيميو، وفازت إليزابيث كاسيدي ماينا، البالغة خمسة عشر عامًا، بلقب السيدات. وحصل كل منهما على سيارة جديدة ومقعد مضمون في دورة الألعاب الأفريقية 2027 في القاهرة.",
+        "en": "Eleven-year-old CM Nathaniel Manyeki took the Open title ahead of defending champion FM Jadon Simiyu, and 15-year-old WFM Elizabeth Cassidy Maina won the Ladies section. Each champion received a new car and a place at the 2027 African Games in Cairo."
+      },
+      "players": [
+        "Nathaniel Manyeki",
+        "Elizabeth Cassidy Maina",
+        "Jadon Simiyu"
+      ],
+      "result": "Open: Manyeki 1st · Ladies: Cassidy Maina 1st",
+      "sourceName": "FIDE",
+      "sourceUrl": "https://www.fide.com/11-year-old-nathaniel-manyeki-and-elizabeth-cassidy-crowned-2026-kenya-national-chess-champions/"
+    },
+    {
+      "id": "fide-rating-list-january-2027",
+      "date": "2027-01-01",
+      "category": "rating",
+      "tournament": {
+        "ar": "التصنيف الدولي للاتحاد الدولي للشطرنج",
+        "en": "FIDE Rating List"
+      },
+      "title": {
+        "ar": "صدور قائمة التصنيف الدولي لشهر يناير 2027",
+        "en": "FIDE publishes the January 2027 rating list"
+      },
+      "summary": {
+        "ar": "صدرت أول قائمة تصنيف دولي لعام 2027، وكان التغيير الأبرز في المراكز العشرة الأولى عودة نوديربيك عبد الستاروف إلى المراكز الخمسة الأولى بعد فوزه ببطولة لندن الكلاسيكية. وحققت نيهاريكا تشالا أكبر زيادة بين أفضل مئة لاعب ولاعبة بمقدار 107 نقاط.",
+        "en": "The first FIDE rating list of 2027 is out. The main change in the Top 10 is Nodirbek Abdusattorov's return to the Top 5 after winning the London Chess Classic Masters. WIM Niharika Challa made the biggest gain in the top-100 lists, +107 points."
+      },
+      "players": [
+        "Nodirbek Abdusattorov",
+        "Niharika Challa"
+      ],
+      "result": "Abdusattorov back in Top 5",
+      "sourceName": "FIDE",
+      "sourceUrl": "https://www.fide.com/fide-january-2027-rating-list-published/"
+    },
+    {
+      "id": "fide-world-blitz-2026-open-final",
+      "date": "2026-12-30",
+      "category": "rapid_blitz",
+      "tournament": {
+        "ar": "بطولة العالم للشطرنج الخاطف 2026",
+        "en": "FIDE World Blitz Championship 2026"
+      },
+      "title": {
+        "ar": "ماغنوس كارلسن يحرز لقبه العاشر في بطولة العالم للشطرنج الخاطف",
+        "en": "Magnus Carlsen wins his tenth World Blitz title"
+      },
+      "summary": {
+        "ar": "فاز النرويجي ماغنوس كارلسن بلقب بطولة العالم للشطرنج الخاطف في إسطنبول للمرة العاشرة والخامسة على التوالي، بعد فوزه في المباراة النهائية على التركي إديز غورل بنتيجة 2.5–0.5. وتقاسم هانز نيمان ويو يانغ يي المركز الثالث.",
+        "en": "Norway's Magnus Carlsen won the World Blitz Championship in Istanbul for the tenth time, and the fifth in a row, beating Türkiye's 18-year-old Ediz Gurel 2.5–0.5 in the final. Hans Niemann and Yu Yangyi shared bronze."
+      },
+      "players": [
+        "Magnus Carlsen",
+        "Ediz Gurel",
+        "Hans Niemann",
+        "Yu Yangyi"
+      ],
+      "result": "Final: Carlsen 2.5–0.5 Gurel",
+      "sourceName": "FIDE",
+      "sourceUrl": "https://www.fide.com/fide-world-blitz-championship-2026-magnus-carlsen-makes-it-ten-as-bodhana-sivanandan-reaches-the-womens-world-blitz-final-at-just-11/"
+    },
+    {
+      "id": "fide-world-blitz-2026-women-final",
+      "date": "2026-12-30",
+      "category": "rapid_blitz",
+      "tournament": {
+        "ar": "بطولة العالم للشطرنج الخاطف للسيدات 2026",
+        "en": "FIDE Women's World Blitz Championship 2026"
+      },
+      "title": {
+        "ar": "تشو جينر بطلة للعالم في الشطرنج الخاطف",
+        "en": "Zhu Jiner wins the Women's World Blitz title"
+      },
+      "summary": {
+        "ar": "أحرزت الصينية تشو جينر لقبها العالمي الأول بعد فوزها في المباراة النهائية على الإنجليزية بودهانا سيفانندان بنتيجة 3–1. وأصبحت بودهانا، البالغة أحد عشر عامًا، أصغر لاعبة تبلغ نهائي هذه البطولة، فيما تقاسمت تان تشونغ يي ولو مياويي المركز الثالث.",
+        "en": "China's Zhu Jiner claimed her first world title, beating England's Bodhana Sivanandan 3–1 in the final. At 11, Bodhana became the youngest finalist in the event's history. Tan Zhongyi and Lu Miaoyi shared bronze."
+      },
+      "players": [
+        "Zhu Jiner",
+        "Bodhana Sivanandan",
+        "Tan Zhongyi",
+        "Lu Miaoyi"
+      ],
+      "result": "Final: Zhu 3–1 Bodhana",
+      "sourceName": "FIDE",
+      "sourceUrl": "https://www.fide.com/fide-world-blitz-championship-2026-magnus-carlsen-makes-it-ten-as-bodhana-sivanandan-reaches-the-womens-world-blitz-final-at-just-11/"
+    },
+    {
+      "id": "fide-wstc-grand-final-2026-winner",
+      "date": "2026-12-29",
+      "category": "tournament",
+      "tournament": {
+        "ar": "النهائي الكبير لبطولة العالم للمدارس للفرق 2026",
+        "en": "World Schools Team Championship 2026 Grand Final"
+      },
+      "title": {
+        "ar": "مدرسة كورتشاتوف تفوز ببطولة العالم للمدارس للفرق",
+        "en": "Kurchatov School wins the World Schools Team Championship"
+      },
+      "summary": {
+        "ar": "فازت مدرسة كورتشاتوف على مدرسة الحكمة الأوزبكية بنتيجة 3–1 في المباراة النهائية بإسطنبول، وأنهت النهائي الكبير دون أي خسارة. وحصلت مدرسة الحكمة على الميدالية الفضية، والثانوية رقم 50 من مينسك على الميدالية البرونزية.",
+        "en": "Kurchatov School beat Uzbekistan's Wisdom School 3–1 in the final in Istanbul, finishing the Grand Final without losing a match. Wisdom took silver and Minsk's Gymnasium No. 50 won bronze by beating Harvest Park Middle School (USA) 3–1."
+      },
+      "players": [],
+      "result": "Final: Kurchatov 3–1 Wisdom",
+      "sourceName": "FIDE",
+      "sourceUrl": "https://www.fide.com/kurchatov-school-wins-the-world-schools-team-championship-in-istanbul/"
+    },
     {
       "id": "fide-world-rapid-2026-open-final",
       "date": "2026-12-28",
@@ -51,27 +173,6 @@
       "result": "Final: Lei Tingjie champion",
       "sourceName": "FIDE",
       "sourceUrl": "https://www.fide.com/fide-world-rapid-championship-2026-day-3-pranav-v-and-lei-tingjie-new-fide-world-rapid-champions/"
-    },
-    {
-      "id": "fide-wstc-grand-final-2026-semifinals",
-      "date": "2026-12-28",
-      "category": "tournament",
-      "tournament": {
-        "ar": "النهائي الكبير لبطولة العالم للمدارس للفرق 2026",
-        "en": "World Schools Team Championship 2026 Grand Final"
-      },
-      "title": {
-        "ar": "مدرستا كورتشاتوف والحكمة تتأهلان إلى المباراة النهائية",
-        "en": "Kurchatov and Wisdom reach the final"
-      },
-      "summary": {
-        "ar": "تأهلت مدرسة كورتشاتوف الروسية بعد فوزها على مدرسة هارفست بارك الأمريكية بنتيجة 3–1، ومدرسة الحكمة الأوزبكية بعد فوزها على الثانوية رقم 50 من مينسك بنتيجة 3–1 في الأشواط الفاصلة. وخرج حامل اللقب، مدرسة فيلامال الهندية، من الدور ربع النهائي.",
-        "en": "Russia's Kurchatov School beat Harvest Park Middle School (USA) 3–1, and Uzbekistan's Wisdom School beat Minsk's Gymnasium No. 50 3–1 in a blitz tiebreak. Defending champions Velammal of India went out in the quarterfinals. The final is on 29 December in Istanbul."
-      },
-      "players": [],
-      "result": "Semifinals: Kurchatov 3–1 Harvest Park · Wisdom 3–1 Gymnasium No. 50 (tiebreak)",
-      "sourceName": "FIDE",
-      "sourceUrl": "https://www.fide.com/wstc-grand-final-kurchatov-and-wisdom-to-play-for-the-world-title/"
     },
     {
       "id": "fide-olympiad-2030-astana",
@@ -142,78 +243,6 @@
       "result": "Sindarov leads So by 0.78 pts",
       "sourceName": "FIDE",
       "sourceUrl": "https://www.fide.com/fide-circuit-2026-27-sindarov-leads-before-the-final-competition-of-the-year/"
-    },
-    {
-      "id": "fide-world-youth-rapid-blitz-cairo-2026",
-      "date": "2026-12-15",
-      "category": "rapid_blitz",
-      "tournament": {
-        "ar": "بطولة العالم للشطرنج السريع والخاطف للناشئين 2026 (القاهرة)",
-        "en": "FIDE World U7–17 Rapid & Blitz Championships 2026 (Cairo)"
-      },
-      "title": {
-        "ar": "السوري مازن فندي يفوز بذهبيتين في القاهرة",
-        "en": "Syria's Mazen Fandy takes double gold in Cairo"
-      },
-      "summary": {
-        "ar": "اختُتمت في القاهرة بطولة العالم للشطرنج السريع والخاطف للفئات العمرية من 7 إلى 17 سنة. وتصدّرت أوزبكستان جدول الميداليات بخمس ذهبيات، وفاز السوري مازن فندي بذهبيتي الشطرنج السريع والخاطف في فئة تحت 13 سنة.",
-        "en": "The World Rapid and Blitz Championships for ages 7 to 17 ended in Cairo. Uzbekistan led the medal table with five golds, and Syria's Mazen Fandy won both the rapid and the blitz titles in the under-13 open section."
-      },
-      "players": [
-        "Mazen Fandy"
-      ],
-      "result": "Uzbekistan 5 golds · Fandy rapid + blitz U13",
-      "sourceName": "FIDE",
-      "sourceUrl": "https://www.fide.com/winners-crowned-at-fide-world-u7-17-rapid-and-blitz-championships/"
-    },
-    {
-      "id": "fide-turkish-championship-2026-tarhan",
-      "date": "2026-12-14",
-      "category": "tournament",
-      "tournament": {
-        "ar": "بطولة تركيا للشطرنج 2026",
-        "en": "Turkish Chess Championship 2026"
-      },
-      "title": {
-        "ar": "أدار تارهان بطلًا لتركيا لأول مرة",
-        "en": "Adar Tarhan wins his first Turkish title"
-      },
-      "summary": {
-        "ar": "فاز الأستاذ الدولي الكبير أدار تارهان ببطولة تركيا التي أُقيمت بنظام خروج المغلوب بين ستة عشر لاعبًا، بعد أن تغلّب في النهائي على فاهاب شانال. وفاز أتيلا كورو بالمركز الثالث.",
-        "en": "Grandmaster Adar Tarhan won the Turkish Championship, a sixteen-player knockout, by beating Vahap Şanal in the final. Atilla Kuru took third place."
-      },
-      "players": [
-        "Adar Tarhan",
-        "Vahap Şanal",
-        "Atilla Kuru"
-      ],
-      "result": "Final: Tarhan beat Şanal",
-      "sourceName": "FIDE",
-      "sourceUrl": "https://www.fide.com/adar-tarhan-wins-2026-turkish-championship/"
-    },
-    {
-      "id": "fide-world-championship-2026-sindarov",
-      "date": "2026-12-10",
-      "category": "championship",
-      "tournament": {
-        "ar": "بطولة العالم للشطرنج 2026",
-        "en": "FIDE World Chess Championship 2026"
-      },
-      "title": {
-        "ar": "سينداروف بطل العالم التاسع عشر",
-        "en": "Sindarov becomes the 19th world champion"
-      },
-      "summary": {
-        "ar": "في جنيف، دخل الأوزبكي جافوخير سينداروف (21 عامًا) المباراة الثالثة عشرة متقدمًا بنقطتين، فكان التعادل يكفيه. وبعد أكثر من خمس ساعات من اللعب تعادل مع الهندي غوكيش دوماراجو، ليصبح بطل العالم التاسع عشر في الشطرنج.",
-        "en": "In Geneva, 21-year-old Javokhir Sindarov of Uzbekistan went into game 13 two points ahead, so a draw was enough. After more than five hours of play he drew with India's Gukesh Dommaraju to become the 19th world chess champion."
-      },
-      "players": [
-        "Javokhir Sindarov",
-        "Gukesh Dommaraju"
-      ],
-      "result": "Sindarov 7.5–5.5 Gukesh",
-      "sourceName": "FIDE",
-      "sourceUrl": "https://www.fide.com/javokhir-sindarov-is-the-new-world-champion/"
     }
   ]
 }
